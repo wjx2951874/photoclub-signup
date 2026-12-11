@@ -146,8 +146,9 @@ section[data-page]{animation:in .2s ease}
 
     <div class="card">
       <div class="q">
-        <div class="ql"><span>招新岗位</span></div>
-        <p class="qh">社长 1 名、副社长、摄影部部长、策划部部长和成员若干。所有人都要面试，没有设备也能报，社团有器材可以借。</p>
+        <div class="ql"><span>先锋摄影社</span></div>
+        <p class="qh">2009 年 9 月成立，是学校里办得最久的社团之一。状元湖、育秀园这些地方，一届一届都拍过。</p>
+        <p class="qh" style="margin-top:8px">把爱好练成特长，是我们一直做的事。</p>
       </div>
     </div>
   </section>
@@ -157,7 +158,9 @@ section[data-page]{animation:in .2s ease}
     <div class="card">
       <div class="q">
         <div class="ql"><span>第一志愿</span><em>必填</em></div>
+        <p class="qh">社长 1 名、副社长、摄影部部长、策划部部长、成员若干。所有人都要面试。</p>
         <div class="chips" id="posList"></div>
+        <p class="qh" id="posDesc"></p>
       </div>
       <div class="q">
         <div class="ql"><span>第二志愿</span><em style="color:#a6a6ae">选填</em></div>
@@ -255,12 +258,12 @@ section[data-page]{animation:in .2s ease}
       </div>
       <div class="q">
         <div class="ql"><span>备注</span><em style="color:#a6a6ae">选填</em></div>
-        <textarea id="f-why" maxlength="300" placeholder="想拍什么、想学什么，写两句"></textarea>
+        <textarea id="f-why" maxlength="300" placeholder="简单说说自己，比如长处、想负责什么"></textarea>
       </div>
       <div class="q">
         <label class="check">
           <input type="checkbox" id="f-noviolation">
-          <span>本人无违纪记录，所填信息真实有效</span>
+          <span>本人无违纪记录，愿意踏实参加活动，所填信息真实</span>
         </label>
       </div>
       <div class="hint" id="h5"></div>
@@ -277,7 +280,7 @@ section[data-page]{animation:in .2s ease}
     </div>
   </section>
 
-  <div class="foot">莒县一中先锋摄影社 · 成立于 2009 年<br>填的内容会自动保存，退出再进来还在</div>
+  <div class="foot">莒县一中先锋摄影社<br>填的内容会自动保存，退出再进来还在</div>
 </div>
 
 <div class="bar" id="bar">
@@ -300,6 +303,13 @@ section[data-page]{animation:in .2s ease}
   }
 
   var POSITIONS = ['社长', '副社长', '摄影部部长', '策划部部长', '普通成员'];
+  var POSDESC = {
+    '社长': '统筹社团的事，安排活动，带得住人，自己的片子也得拿得出手。',
+    '副社长': '配合社长干活，社长忙的时候顶上去。',
+    '摄影部部长': '带大家一起拍校园活动，技术和耐心都要有。',
+    '策划部部长': '写方案、做海报、剪片子，会美术或后期更合适。',
+    '普通成员': '跟着拍活动，有兴趣就行，慢慢练。'
+  };
   var TYPES = ['微单', '单反', '卡片机', '运动相机', '无人机', '摄像机', '胶片机', '拍立得',
     '手机', '稳定器', '其他'];
   var HAVE = ['有', '没有'];
@@ -395,6 +405,8 @@ section[data-page]{animation:in .2s ease}
       if (S.position2 === S.position) { S.position2 = ''; }
       chipList(document.getElementById('posList'), POSITIONS, 'position');
       chipList(document.getElementById('pos2List'), pos2Pool(), 'position2');
+      var pd = document.getElementById('posDesc');
+      if (pd) pd.textContent = S.position ? POSDESC[S.position] || '' : '';
     }
     if (key === 'position2') chipList(document.getElementById('pos2List'), pos2Pool(), 'position2');
     if (key === 'haveDev') { chipList(document.getElementById('haveList'), HAVE, 'haveDev'); applyCond(); }
