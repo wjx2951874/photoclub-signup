@@ -149,6 +149,17 @@ section[data-page]{animation:in .2s ease}
 
     <div class="card">
       <div class="q">
+        <div class="ql"><span>报名条件</span><em>逐条打勾</em></div>
+        <p class="qh">三条都看完再勾，缺一条报不上。</p>
+        <label class="check"><input type="checkbox" id="f-c1"><span>品学兼优，校内无任何违纪记录</span></label>
+        <label class="check"><input type="checkbox" id="f-c2"><span>维护并热爱社团，具备团结协作、吃苦耐劳的精神</span></label>
+        <label class="check"><input type="checkbox" id="f-c3"><span>热爱祖国，拥护中国共产党的领导，政治立场坚定，有较高的思想道德品质</span></label>
+        <div class="hint" id="h5"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q">
         <div class="ql"><span>先锋摄影社</span></div>
         <p class="qh">2009 年 9 月成立，是学校里办得最久的社团之一。状元湖、育秀园这些地方，一届一届都拍过。</p>
         <p class="qh" style="margin-top:8px">把爱好练成特长，是我们一直做的事。</p>
@@ -220,17 +231,6 @@ section[data-page]{animation:in .2s ease}
         <p class="qh">写自己的优势，为什么想报这个岗位。字数不限，写三四句就行。</p>
         <textarea id="f-why" maxlength="600" placeholder="比如：会用手机拍人像，剪过班级视频，想学航拍……"></textarea>
         <div class="hint" id="h6"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="q">
-        <div class="ql"><span>报名条件</span><em>逐条打勾</em></div>
-        <p class="qh">三条都看完再勾，缺一条报不上。</p>
-        <label class="check"><input type="checkbox" id="f-c1"><span>品学兼优，在校期间没有任何违纪记录</span></label>
-        <label class="check"><input type="checkbox" id="f-c2"><span>维护社团，能团结协作、吃苦耐劳</span></label>
-        <label class="check"><input type="checkbox" id="f-c3"><span>热爱祖国，拥护中国共产党的领导，政治立场坚定</span></label>
-        <div class="hint" id="h5"></div>
       </div>
     </div>
 
@@ -564,6 +564,8 @@ section[data-page]{animation:in .2s ease}
   /* ----- 校验 ----- */
   function validate(step) {
     if (step === 0) {
+      if (!S.c1 || !S.c2 || !S.c3) { hint('h5', '上面三条都要打勾'); return Promise.resolve(false); }
+      hint('h5', '');
       if (S.verified) return Promise.resolve(true);
       return doVerify();
     }
@@ -579,7 +581,6 @@ section[data-page]{animation:in .2s ease}
     if (step === 3) {
       if (!String(S.why || '').trim()) { hint('h6', '简历这栏写两句，别空着'); return Promise.resolve(false); }
       if (String(S.why).replace(/\s/g, '').length < 10) { hint('h6', '再多写几句，太短了看不出你的情况'); return Promise.resolve(false); }
-      if (!S.c1 || !S.c2 || !S.c3) { hint('h5', '上面三条都要打勾'); return Promise.resolve(false); }
       if (!S.contact) { hint('h4', '留个联系方式，面试要用'); return Promise.resolve(false); }
       hint('h4', ''); hint('h5', ''); hint('h6', ''); return Promise.resolve(true);
     }
