@@ -70,6 +70,7 @@
     <div class="stats">
       <div class="stat"><div class="k">已报名</div><div class="v" id="statCount">0</div></div>
       <div class="stat"><div class="k">名单人数</div><div class="v" id="statWhite">0</div></div>
+      <div class="stat"><div class="k">名单外</div><div class="v" id="statOut">0</div></div>
       <div class="stat"><div class="k">报名状态</div><div class="v" id="statOpen" style="font-size:20px;padding-top:8px">—</div></div>
     </div>
 
@@ -83,9 +84,10 @@
       <table>
         <thead>
           <tr>
-            <th>#</th><th>姓名</th><th>班级</th>
-            <th class="hide-sm">设备</th><th>想学</th>
-            <th class="hide-sm">面试时段</th><th class="hide-sm">时间</th><th>作品</th>
+            <th>#</th><th>姓名</th><th>班级</th><th>名单</th>
+            <th>职位</th><th class="hide-sm">设备 / 机型</th>
+            <th class="hide-sm">经验 / 后期</th><th class="hide-sm">联系方式</th>
+            <th class="hide-sm">时间</th><th>作品</th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
@@ -137,6 +139,7 @@
         $('mainView').classList.remove('hidden');
         $('statCount').textContent = d.total;
         $('statWhite').textContent = d.whitelistSize;
+        $('statOut').textContent = d.notInListCount || 0;
         $('statOpen').textContent = d.closed ? '已关停' : '进行中';
         $('statOpen').style.color = d.closed ? '#ffa287' : '#5fd08a';
         $('btnToggle').textContent = d.closed ? '重新开放' : '关停报名';
@@ -144,18 +147,25 @@
 
         var html = '';
         d.records.forEach(function(r, i){
+          var dev = (r.brands || []).map(function(b, k){
+            return esc(b) + (r.models && r.models[k] ? ' ' + esc(r.models[k]) : '');
+          }).join(' / ');
+          if (!dev && (r.deviceTypes || []).length) dev = (r.deviceTypes || []).join(' / ');
+          var clsNote = r.notInList ? '未匹配' : (r.clsMatch === false ? '班级不一致' : '');
           html += '<tr>'
             + '<td style="color:var(--dim)">' + (d.records.length - i) + '</td>'
             + '<td style="font-weight:600">' + esc(r.name) + '</td>'
-            + '<td>' + esc(r.cls) + '</td>'
-            + '<td class="hide-sm">' + esc(r.device) + '</td>'
-            + '<td>' + (r.learn || []).map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</td>'
-            + '<td class="hide-sm">' + (r.slot || []).join('<br>') + '</td>'
+            + '<td>' + esc(r.cls) + (clsNote ? '<div style="font-size:11px;color:#ffa287">' + clsNote + '</div>' : '') + '</td>'
+            + '<td>' + (r.notInList ? '<span class="tag" style="border-color:#ffa287;color:#ffa287">名单外</span>' : '<span style="color:var(--dim)">名单内</span>') + '</td>'
+            + '<td>' + esc(r.position) + (r.position2 ? '<div style="font-size:11px;color:var(--dim)">二：' + esc(r.position2) + '</div>' : '') + '</td>'
+            + '<td class="hide-sm">' + esc(dev) + ((r.gear || []).length ? '<div style="font-size:11px;color:var(--dim)">' + esc((r.gear || []).join('、')) + '</div>' : '') + '</td>'
+            + '<td class="hide-sm">' + esc(r.experience || '') + ((r.skill || []).length ? '<div style="font-size:11px;color:var(--dim)">' + esc((r.skill || []).join('、')) + '</div>' : '') + '</td>'
+            + '<td class="hide-sm">' + esc(r.contact || '') + '</td>'
             + '<td class="hide-sm" style="color:var(--dim);white-space:nowrap">' + fmt(r.at) + '</td>'
             + '<td>' + (r.photo ? '<a href="' + r.photo + '" target="_blank"><img class="thumb" src="' + r.photo + '"></a>' : '<span style="color:var(--dim)">—</span>') + '</td>'
             + '</tr>';
         });
-        $('tbody').innerHTML = html || '<tr><td colspan="8" style="color:var(--dim);padding:26px">还没有人报名</td></tr>';
+        $('tbody').innerHTML = html || '<tr><td colspan="10" style="color:var(--dim);padding:26px">还没有人报名</td></tr>';
       })
       .catch(function(){
         $('loginView').classList.remove('hidden');

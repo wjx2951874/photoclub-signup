@@ -306,8 +306,8 @@ const server = http.createServer(async (req, res) => {
         const people = whitelist.get(name);
         if (!people || !people.length) {
           return send(res, 200, {
-            ok: false, code: 'NOT_FOUND',
-            msg: '名单里没找到这个名字。检查一下写法，或者直接找社长登记',
+            ok: false, code: 'NOT_FOUND', canContinue: true,
+            msg: '本名单只含东校区 2026 级，西校区暂不提供服务',
           });
         }
 
@@ -359,18 +359,20 @@ const server = http.createServer(async (req, res) => {
 
         loadWhitelist(false);
         const people = whitelist.get(name);
-        if (!people || !people.length) {
-          return send(res, 200, { ok: false, msg: '姓名核对不上，请返回第一步重填' });
-        }
         let hit = null;
-        if (people.length > 1) {
+        let notInList = false;
+        if (!people || !people.length) {
+          // 名单外（例如西校区）也允许提交，只在后台标记
+          notInList = true;
+        } else if (people.length > 1) {
           hit = people.find((p) => normCls(p.cls) === clsIn) || null;
+          if (!hit) return send(res, 200, { ok: false, msg: '班级对不上，请返回第一步重选' });
         } else {
           hit = people[0];
         }
-        if (!hit) return send(res, 200, { ok: false, msg: '班级对不上，请返回第一步重选' });
 
-        const key = personKey(name, hit.cls);
+        const finalCls = notInList ? (clsIn || '未填') : hit.cls;
+        const key = personKey(name, finalCls);
         if (submitted.has(key)) return send(res, 200, { ok: false, msg: '这份报名已经提交过了' });
         if (isClosed()) return send(res, 200, { ok: false, msg: '报名已经截止了' });
 
@@ -393,7 +395,7 @@ const server = http.createServer(async (req, res) => {
               return send(res, 200, { ok: false, msg: '图片太大了，换一张试试' });
             }
             const ext = m[1] === 'png' ? 'png' : m[1] === 'webp' ? 'webp' : 'jpg';
-            const safe = String(hit.cls).replace(/[^\w]/g, '');
+            const safe = String(finalCls).replace(/[^\w]/g, '');
             const file = `${name}_${safe}_${Date.now()}.${ext}`;
             fs.writeFileSync(path.join(UPLOAD_DIR, file), buf);
             photo = 'uploads/' + file;
@@ -402,10 +404,11 @@ const server = http.createServer(async (req, res) => {
 
         const rec = {
           name,
-          cls: hit.cls,
+          cls: finalCls,
+          notInList,
           clsInput: clsIn,
-          clsMatch: clsIn ? normCls(clsIn) === normCls(hit.cls) : null,
-          dup: people.length > 1,
+          clsMatch: notInList ? null : (clsIn ? normCls(clsIn) === normCls(hit.cls) : null),
+          dup: !notInList && people.length > 1,
           position: f.position || '',
           position2: f.position2 || '',
           deviceTypes: Array.isArray(f.deviceTypes) ? f.deviceTypes : [],
@@ -448,6 +451,7 @@ const server = http.createServer(async (req, res) => {
           ok: true,
           total: recordCount,
           whitelistSize: whitelistTotal,
+          notInListCount: readAllAnswers().filter((r) => r.notInList).length,
           closed: isClosed(),
           records: readAllAnswers().reverse(),
         });
@@ -458,12 +462,12 @@ const server = http.createServer(async (req, res) => {
         if (!checkToken(url.searchParams.get('token'))) {
           return send(res, 401, { ok: false, msg: '登录已过期' });
         }
-        const head = ['姓名', '班级', '本人填写班级', '班级一致', '同名', '报名职位', '第二志愿', '设备类型', '品牌', '型号', '配件', '摄影经验', '后期能力', '每周时间', '周末外拍', '面试时段', '联系方式', '无违纪', '理由', '作品', '提交时间'];
+        const head = ['姓名', '班级', '名单内', '本人填写班级', '班级一致', '同名', '报名职位', '第二志愿', '设备类型', '品牌', '型号', '配件', '摄影经验', '后期能力', '每周时间', '周末外拍', '面试时段', '联系方式', '无违纪', '理由', '作品', '提交时间'];
         const rows = [head.map(csvCell).join(',')];
         for (const r of readAllAnswers()) {
           rows.push([
-            r.name, r.cls, r.clsInput || '',
-            r.clsMatch === false ? '不一致' : (r.clsMatch === null ? '未填' : '一致'),
+            r.name, r.cls, r.notInList ? '否' : '是', r.clsInput || '',
+            r.notInList ? '' : (r.clsMatch === false ? '不一致' : (r.clsMatch === null ? '未填' : '一致')),
             r.dup ? '是' : '',
             r.position, r.position2, r.deviceTypes, r.brands, r.models, r.gear,
             r.experience, r.skill, r.hours, r.weekend, r.slot,

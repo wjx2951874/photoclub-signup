@@ -8,3 +8,6 @@ data/answers.jsonl
 data/uploads/*
 !data/uploads/.gitkeep
 data/whitelist.csv
+# 本地截图与临时导出，不进仓库
+_shots*/
+sheets/
