@@ -6,92 +6,95 @@
 <title>莒县一中先锋摄影社 · 2026 招新报名</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#f3f1ec;color:#1b1b1b;
-  font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
-.sheet{max-width:660px;margin:0 auto;background:#fff;border:1px solid #e2ddd3;
-  padding:38px 30px 26px;min-height:100vh}
-@media(max-width:520px){.sheet{padding:26px 18px 20px;border:0}}
+body{margin:0;background:#fff;color:#111;
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.sheet{max-width:600px;margin:0 auto;padding:26px 20px 120px;min-height:100vh;
+  display:flex;flex-direction:column}
+main{flex:1}
 
-.eyebrow{font-size:12px;letter-spacing:3px;color:#8a8478;text-align:center}
-h1{font-family:"Songti SC",SimSun,"Times New Roman",serif;font-size:25px;font-weight:600;
-  letter-spacing:3px;text-align:center;margin:10px 0 0}
-.rule{height:5px;border-top:1.5px solid #1b1b1b;border-bottom:.5px solid #1b1b1b;margin:16px 0 10px}
-.meta{display:flex;justify-content:space-between;font-size:12px;color:#8a8478;letter-spacing:.5px}
+.eyebrow{font-size:13px;color:#8f8f8f}
+h1{font-size:22px;font-weight:600;letter-spacing:0;margin:4px 0 0;line-height:1.4}
+.rule{display:none}
+.meta{display:flex;justify-content:space-between;font-size:12.5px;color:#a0a0a0;margin-top:8px}
 .meta span+span{text-align:right}
 
-.steps{display:flex;margin:22px 0 6px;border-bottom:1px solid #eee}
-.steps div{flex:1;text-align:center;font-size:11px;color:#b6b0a5;padding:6px 0 9px;
-  border-bottom:2px solid transparent;letter-spacing:.5px}
-.steps div.on{color:#1b1b1b;border-bottom-color:#1b1b1b;font-weight:600}
-.steps div.done{color:#6d6a63}
+.steps{display:flex;gap:3px;margin:20px 0 2px}
+.steps div{flex:1;height:2px;background:#ededea;border-radius:2px;font-size:0;
+  overflow:hidden;text-indent:-9999px;transition:background .2s}
+.steps div.on,.steps div.done{background:#111}
 
-h2{font-family:"Songti SC",SimSun,serif;font-size:17px;font-weight:600;letter-spacing:2px;margin:30px 0 4px}
-h2 em{font-style:normal;font-family:inherit;font-size:12px;color:#a29c90;letter-spacing:0;margin-left:8px}
-.note{font-size:12.5px;color:#8a8478;line-height:1.6;margin:0 0 14px}
-.q{margin:22px 0 4px;font-size:14px;color:#3a3a3a}
-.q b{font-weight:600}
-.q .req{color:#b04a3f;margin-left:3px;font-size:12px}
-.q .opt-tag{color:#a29c90;font-size:12px;margin-left:6px}
+h2{font-size:17px;font-weight:600;letter-spacing:0;margin:26px 0 6px}
+h2 em{font-style:normal;font-size:13px;font-weight:400;color:#9d9d9d;margin-left:8px}
+.note{font-size:13px;color:#9d9d9d;line-height:1.65;margin:0 0 6px}
+.q{margin:24px 0 8px;font-size:15px;font-weight:600;color:#111}
+.q .req{color:#c8553d;font-weight:400;margin-left:3px;font-size:13px}
+.q .opt-tag{color:#aaa;font-size:12.5px;font-weight:400;margin-left:6px}
 
 input[type=text],input[type=tel],textarea{
-  width:100%;border:0;border-bottom:1px solid #c8c2b7;background:transparent;
-  font:inherit;font-size:15px;padding:8px 2px;color:#1b1b1b;border-radius:0;outline:none}
-input[type=text]:focus,input[type=tel]:focus,textarea:focus{border-bottom-color:#1b1b1b}
-textarea{resize:vertical;min-height:74px;line-height:1.7}
-input::placeholder,textarea::placeholder{color:#c0b9ac}
+  width:100%;border:1px solid transparent;border-radius:9px;background:#f5f4f1;
+  font:inherit;font-size:16px;padding:12px 14px;color:#111;outline:none;
+  -webkit-appearance:none;transition:border-color .15s,background .15s}
+input[type=text]:focus,input[type=tel]:focus,textarea:focus{background:#fff;border-color:#111}
+textarea{resize:vertical;min-height:80px;line-height:1.7}
+input::placeholder,textarea::placeholder{color:#b5b5b0}
 
-label.opt{display:flex;align-items:flex-start;gap:8px;padding:7px 0;font-size:14.5px;
-  color:#2b2b2b;cursor:pointer;border-bottom:1px dotted #ece7dd}
-label.opt:last-child{border-bottom:0}
-label.opt input{margin:5px 0 0;flex:0 0 auto;accent-color:#1b1b1b;width:15px;height:15px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
-@media(max-width:520px){
-  .grid2{column-gap:16px}
-  .grid2 label.opt{font-size:14px;padding:6px 0;gap:6px}
-}
+label.opt{display:flex;align-items:flex-start;gap:11px;padding:11px 0;font-size:15px;
+  color:#222;cursor:pointer}
+label.opt input{margin:4px 0 0;flex:0 0 auto;accent-color:#111;width:17px;height:17px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
 
-.hint{font-size:13px;color:#b04a3f;min-height:18px;margin:8px 0 0}
-.hint.ok{color:#4a6b4a}
-.pick{margin-top:12px;padding:12px 14px;background:#faf8f4;border:1px solid #e8e2d6}
-.pick p{margin:0 0 8px;font-size:13px;color:#6d6a63}
+.hint{font-size:13px;color:#c8553d;min-height:18px;margin:8px 0 0}
+.hint.ok{color:#3f7a4f}
+.brief{margin-top:30px;border-top:1px solid #f0efeb;padding-top:18px;display:grid;gap:9px;font-size:13.5px;color:#6f6f6a}
+.brief div{display:flex;gap:14px;line-height:1.6}
+.brief span{flex:0 0 42px;color:#b0b0ab}
+.pick{margin-top:12px;padding:14px 16px;background:#f5f4f1;border-radius:10px}
+.pick p{margin:0 0 6px;font-size:13.5px;color:#7d7d78}
 
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-.chip{font-size:13px;border:1px solid #d8d2c6;background:#fbfaf7;padding:4px 8px 4px 10px;
-  display:inline-flex;align-items:center;gap:8px;color:#3a3a3a}
-.chip button{border:0;background:none;color:#a29c90;font-size:15px;line-height:1;padding:0;cursor:pointer}
-.chip button:hover{color:#b04a3f}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{font-size:13.5px;background:#f2f1ed;border-radius:7px;padding:6px 10px;
+  display:inline-flex;align-items:center;gap:8px;color:#222}
+.chip button{border:0;background:none;color:#a5a5a0;font-size:16px;line-height:1;padding:0;cursor:pointer}
+.chip button:hover{color:#c8553d}
 
-.devbox{margin-top:10px;padding:14px;background:#faf8f4;border:1px solid #e8e2d6}
-select{width:100%;font:inherit;font-size:14.5px;padding:8px 6px;border:1px solid #d8d2c6;
-  background:#fff;border-radius:0;color:#1b1b1b;outline:none;-webkit-appearance:none;
-  background-image:linear-gradient(45deg,transparent 50%,#8a8478 50%),linear-gradient(135deg,#8a8478 50%,transparent 50%);
-  background-position:calc(100% - 14px) 17px,calc(100% - 9px) 17px;background-size:5px 5px;background-repeat:no-repeat}
-.mlist{max-height:196px;overflow:auto;margin-top:8px;border-top:1px solid #eee}
-.mlist button{display:block;width:100%;text-align:left;border:0;background:none;
-  font:inherit;font-size:14px;color:#2b2b2b;padding:8px 4px;border-bottom:1px dotted #ece7dd;cursor:pointer}
-.mlist button:hover{background:#f5f2ec}
-.mlist .empty{font-size:13px;color:#a29c90;padding:10px 4px}
+.devbox{margin-top:8px;padding:16px;background:#f5f4f1;border-radius:10px}
+select{width:100%;font:inherit;font-size:15.5px;padding:11px 36px 11px 12px;
+  border:1px solid #e4e2dc;background:#fff;border-radius:9px;color:#111;outline:none;
+  -webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#8f8f8f 50%),linear-gradient(135deg,#8f8f8f 50%,transparent 50%);
+  background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;
+  background-size:5px 5px;background-repeat:no-repeat}
+.mlist{max-height:210px;overflow:auto;margin-top:10px}
+.mlist button{display:block;width:100%;text-align:left;border:0;background:#fff;border-radius:8px;
+  font:inherit;font-size:15px;color:#222;padding:11px 12px;margin-bottom:6px;cursor:pointer}
+.mlist button:hover{background:#ecebe6}
+.mlist button:active{background:#111;color:#fff}
+.mlist .empty{font-size:13.5px;color:#a5a5a0;padding:6px 2px}
 
-.upload{display:block;border:1px dashed #cfc8bb;background:#fbfaf7;padding:18px;text-align:center;
-  font-size:13.5px;color:#8a8478;cursor:pointer}
-.upload:hover{border-color:#8a8478}
-.prev{max-width:100%;max-height:200px;display:block;margin:10px auto 0;border:1px solid #e2ddd3}
+.upload{display:block;border:1px dashed #dad8d2;background:#faf9f7;border-radius:10px;
+  padding:20px;text-align:center;font-size:14px;color:#8f8f8f;cursor:pointer}
+.upload:hover{border-color:#8f8f8f;color:#111}
+.prev{max-width:100%;max-height:210px;display:block;margin:12px auto 0;border-radius:10px}
 
-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;
-  margin-top:34px;padding-top:18px;border-top:1px solid #eee}
-nav .mid{font-size:12px;color:#a29c90;letter-spacing:1px}
-button.btn{font:inherit;font-size:14px;padding:9px 24px;border:1px solid #1b1b1b;background:#fff;
-  color:#1b1b1b;letter-spacing:1px;cursor:pointer;border-radius:0}
-button.btn.primary{background:#1b1b1b;color:#fff}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:600px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 20px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  border-top:1px solid #efeeea}
+nav .mid{font-size:12.5px;color:#a5a5a0;letter-spacing:.5px}
+button.btn{font:inherit;font-size:15px;padding:11px 26px;border:1px solid #e0ded8;background:#fff;
+  color:#111;border-radius:9px;cursor:pointer}
+button.btn.primary{background:#111;border-color:#111;color:#fff}
 button.btn:disabled{opacity:.35;cursor:default}
-button.btn.ghost{border-color:#d8d2c6;color:#8a8478}
+button.btn.ghost{border-color:transparent;background:none;color:#8f8f8f;padding-left:0}
 
-footer{margin-top:26px;font-size:11.5px;color:#b6b0a5;text-align:center;letter-spacing:.5px;line-height:1.8}
-.done{text-align:center;padding:40px 0 20px}
-.done .mark{font-family:"Songti SC",SimSun,serif;font-size:20px;letter-spacing:2px}
-.done .who{font-size:15px;margin:16px 0;color:#3a3a3a}
-.resume{font-size:13px;background:#faf8f4;border:1px solid #e8e2d6;padding:10px 12px;margin-bottom:16px;color:#6d6a63}
-.resume a{color:#1b1b1b;text-decoration:underline;cursor:pointer}
+footer{margin-top:auto;padding-top:26px;font-size:12px;color:#bdbdb8;text-align:center;line-height:1.9}
+.finish{text-align:center;padding:52px 0 24px}
+.finish .mark{font-size:20px;font-weight:600;letter-spacing:0}
+.finish .who{font-size:16px;margin:14px 0;color:#222}
+.resume{font-size:13.5px;background:#f5f4f1;border-radius:10px;padding:12px 14px;margin:16px 0;color:#6f6f6a}
+.resume a{color:#111;text-decoration:underline;cursor:pointer}
+@media(max-width:520px){.grid2{column-gap:14px}.grid2 label.opt{font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -127,6 +130,13 @@ footer{margin-top:26px;font-size:11.5px;color:#b6b0a5;text-align:center;letter-s
     </div>
     <div id="clsPick" class="pick" style="display:none"></div>
     <div class="hint" id="h0"></div>
+
+    <div class="brief">
+      <div><span>对象</span>2026 级（高一）全体同学</div>
+      <div><span>职位</span>社长 1 名、副社长、摄影部部长、策划部部长、成员若干</div>
+      <div><span>流程</span>填表 → 面试 → 名单公布</div>
+      <div><span>设备</span>没相机也能报，社团器材可以借</div>
+    </div>
   </section>
 
   <!-- 1 职位 -->
@@ -214,7 +224,7 @@ footer{margin-top:26px;font-size:11.5px;color:#b6b0a5;text-align:center;letter-s
 
   <!-- 6 完成 -->
   <section data-page="6" hidden>
-    <div class="done">
+    <div class="finish">
       <div class="mark">报名已提交</div>
       <div class="who" id="doneWho"></div>
       <p class="note" style="text-align:center">面试时间会在班里或群里通知，留意一下。<br>填错了直接找社长改，不要重复提交。</p>
