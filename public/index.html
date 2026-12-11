@@ -55,7 +55,7 @@ input::placeholder,textarea::placeholder{color:#c2c2c7}
 /* 选项行 */
 .opt{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 16px;font-size:17px;
   cursor:pointer;border-bottom:.5px solid var(--line);letter-spacing:-.2px}
-.opt:last-child{border-bottom:0}
+.opt:last-child,.opt.last{border-bottom:0}
 .opt input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
 .opt span{flex:1}
 .opt::after{content:"✓";font-size:16px;font-weight:600;color:transparent;transition:color .15s}
@@ -427,6 +427,10 @@ section[data-page]{animation:in .22s ease}
       var s = document.createElement('span'); s.textContent = v;
       l.appendChild(i); l.appendChild(s); el.appendChild(l);
     });
+    var kids = el.children, n = kids.length;
+    for (var k = 0; k < n; k++) {
+      if (n % 2 === 0 ? (k >= n - 2) : (k === n - 1)) kids[k].classList.add('last');
+    }
   }
   function rerender(key) {
     if (key === 'types') {
