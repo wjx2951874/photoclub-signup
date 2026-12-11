@@ -1,0 +1,10 @@
+{
+  "port": 3000,
+  "clubName": "摄影社",
+  "schoolName": "XX中学",
+  "deadline": "2026-12-25 23:59",
+  "deadlineText": "12 月 25 日 23:59 截止",
+  "adminPassword": "改成一个只有你知道的口令",
+  "maxPhotoKB": 800,
+  "closed": false
+}

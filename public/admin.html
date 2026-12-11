@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<title>报名后台</title>
+<style>
+  :root{
+    --bg:#0b0b0d;--card:#141417;--card2:#1a1a1e;
+    --line:rgba(244,242,237,.10);--text:#f4f2ed;
+    --muted:rgba(244,242,237,.52);--dim:rgba(244,242,237,.32);
+    --accent:#ff5c33;--ok:#5fd08a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:34px 20px 60px}
+  h1{margin:0 0 6px;font-size:24px;font-weight:750;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:13px;margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  input[type=password]{flex:1;min-width:200px;background:var(--card2);border:1px solid var(--line);
+    border-radius:12px;color:var(--text);padding:13px 15px;font-size:15px;outline:none;font-family:inherit}
+  button{font-family:inherit;cursor:pointer;border:none}
+  .btn{background:var(--accent);color:#160800;font-weight:700;font-size:14.5px;
+    padding:13px 22px;border-radius:12px;transition:opacity .15s}
+  .btn:active{opacity:.85}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:500}
+  .btn.danger{background:rgba(255,92,51,.14);color:#ffa287;border:1px solid rgba(255,92,51,.3)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .stat .k{font-size:11.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+  .stat .v{font-size:30px;font-weight:750;letter-spacing:-.03em;margin-top:6px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-weight:500;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+  tr:hover td{background:rgba(255,255,255,.02)}
+  .tag{display:inline-block;background:rgba(255,92,51,.12);color:#ffa287;border-radius:6px;
+    padding:2px 8px;font-size:12px;margin:0 4px 4px 0;white-space:nowrap}
+  .msg{font-size:13.5px;color:#ffa287;min-height:20px;margin-top:10px}
+  .hidden{display:none!important}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .thumb{width:52px;height:52px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+  @media(max-width:640px){ th,td{padding:10px 8px} .hide-sm{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 登录 -->
+  <div id="loginView" class="card" style="max-width:420px">
+    <h1>报名后台</h1>
+    <p class="sub" style="margin-bottom:18px">输入口令查看名单</p>
+    <div class="row">
+      <input type="password" id="pwd" placeholder="后台口令" autocomplete="current-password">
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="btnLogin">进入</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <!-- 主界面 -->
+  <div id="mainView" class="hidden">
+    <h1>报名名单</h1>
+    <p class="sub" id="metaLine">—</p>
+
+    <div class="stats">
+      <div class="stat"><div class="k">已报名</div><div class="v" id="statCount">0</div></div>
+      <div class="stat"><div class="k">名单人数</div><div class="v" id="statWhite">0</div></div>
+      <div class="stat"><div class="k">报名状态</div><div class="v" id="statOpen" style="font-size:20px;padding-top:8px">—</div></div>
+    </div>
+
+    <div class="row" style="margin-bottom:18px">
+      <button class="btn" id="btnExport">导出 Excel(CSV)</button>
+      <button class="btn ghost" id="btnRefresh">刷新</button>
+      <button class="btn danger" id="btnToggle">关停报名</button>
+    </div>
+
+    <div class="card scroll" style="padding:0">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>姓名</th><th>班级</th>
+            <th class="hide-sm">设备</th><th>想学</th>
+            <th class="hide-sm">面试时段</th><th class="hide-sm">时间</th><th>作品</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="msg" id="msg2"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var token = sessionStorage.getItem('adminToken') || '';
+
+  function fmt(iso){
+    if (!iso) return '';
+    var d = new Date(iso);
+    var p = function(n){ return n < 10 ? '0' + n : n; };
+    return (d.getMonth()+1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  function login(){
+    var pwd = $('pwd').value;
+    if (!pwd) { $('msg').textContent = '先输口令'; return; }
+    $('btnLogin').textContent = '验证中…';
+    fetch('/api/admin/login', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({password: pwd})
+    }).then(function(r){ return r.json(); }).then(function(d){
+      $('btnLogin').textContent = '进入';
+      if (d.ok) {
+        token = d.token;
+        sessionStorage.setItem('adminToken', token);
+        load();
+      } else {
+        $('msg').textContent = d.msg || '进不去';
+      }
+    }).catch(function(){ $('btnLogin').textContent = '进入'; $('msg').textContent = '网络错误'; });
+  }
+
+  function load(){
+    fetch('/api/admin/data?token=' + encodeURIComponent(token))
+      .then(function(r){
+        if (r.status === 401) { sessionStorage.removeItem('adminToken'); throw new Error('401'); }
+        return r.json();
+      })
+      .then(function(d){
+        $('loginView').classList.add('hidden');
+        $('mainView').classList.remove('hidden');
+        $('statCount').textContent = d.total;
+        $('statWhite').textContent = d.whitelistSize;
+        $('statOpen').textContent = d.closed ? '已关停' : '进行中';
+        $('statOpen').style.color = d.closed ? '#ffa287' : '#5fd08a';
+        $('btnToggle').textContent = d.closed ? '重新开放' : '关停报名';
+        $('metaLine').textContent = '共 ' + d.total + ' 份 · 名单 ' + d.whitelistSize + ' 人';
+
+        var html = '';
+        d.records.forEach(function(r, i){
+          html += '<tr>'
+            + '<td style="color:var(--dim)">' + (d.records.length - i) + '</td>'
+            + '<td style="font-weight:600">' + esc(r.name) + '</td>'
+            + '<td>' + esc(r.cls) + '</td>'
+            + '<td class="hide-sm">' + esc(r.device) + '</td>'
+            + '<td>' + (r.learn || []).map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</td>'
+            + '<td class="hide-sm">' + (r.slot || []).join('<br>') + '</td>'
+            + '<td class="hide-sm" style="color:var(--dim);white-space:nowrap">' + fmt(r.at) + '</td>'
+            + '<td>' + (r.photo ? '<a href="/' + r.photo + '" target="_blank"><img class="thumb" src="/' + r.photo + '"></a>' : '<span style="color:var(--dim)">—</span>') + '</td>'
+            + '</tr>';
+        });
+        $('tbody').innerHTML = html || '<tr><td colspan="8" style="color:var(--dim);padding:26px">还没有人报名</td></tr>';
+      })
+      .catch(function(){
+        $('loginView').classList.remove('hidden');
+        $('mainView').classList.add('hidden');
+        $('msg').textContent = '登录已过期，重新输口令';
+      });
+  }
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  $('btnLogin').addEventListener('click', login);
+  $('pwd').addEventListener('keydown', function(e){ if (e.key === 'Enter') login(); });
+
+  $('btnRefresh').addEventListener('click', load);
+
+  $('btnExport').addEventListener('click', function(){
+    window.location.href = '/api/admin/export?token=' + encodeURIComponent(token);
+  });
+
+  $('btnToggle').addEventListener('click', function(){
+    var closing = $('btnToggle').textContent.indexOf('关停') === 0;
+    if (closing && !confirm('确定关停？关停后学生就打不开报名页了。')) return;
+    fetch('/api/admin/toggle', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ token: token, closed: closing })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if (d.ok) load();
+      else $('msg2').textContent = d.msg || '操作失败';
+    });
+  });
+
+  if (token) load();
+})();
+</script>
+</body>
+</html>

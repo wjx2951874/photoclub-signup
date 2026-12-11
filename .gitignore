@@ -1,0 +1,10 @@
+node_modules/
+*.log
+.DS_Store
+
+# 真实数据不进仓库
+config.json
+data/answers.jsonl
+data/uploads/*
+!data/uploads/.gitkeep
+data/whitelist.csv

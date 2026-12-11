@@ -1,0 +1,30 @@
+# 摄影社招新报名系统 —— Nginx 反向代理配置
+# 放到 /etc/nginx/conf.d/photoclub.conf，把 signup.example.com 换成你的域名
+# 然后： sudo nginx -t && sudo systemctl reload nginx
+# 再申请证书： sudo certbot --nginx -d signup.example.com
+
+server {
+    listen 80;
+    server_name signup.example.com;
+
+    # 图片是 base64 传的，JSON 会到 2MB 左右，放宽一点
+    client_max_body_size 8m;
+
+    location / {
+        proxy_pass         http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header   Host              $host;
+        proxy_set_header   X-Real-IP         $remote_addr;
+        proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+
+    # 作品图片给个缓存，减轻服务器压力
+    location /uploads/ {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        expires 30d;
+        add_header Cache-Control "public";
+    }
+}
