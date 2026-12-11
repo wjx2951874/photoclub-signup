@@ -33,6 +33,9 @@ h1{font-size:24px;line-height:1.4;font-weight:700;letter-spacing:-.3px;margin:0}
 .qh{font-size:12.5px;color:var(--muted);margin:5px 0 0;line-height:1.55}
 
 .inp{margin-top:12px}
+.numrow{display:flex;align-items:center;gap:9px}
+.numrow input{flex:1}
+.numrow span{font-size:15px;color:#8b8b93}
 .inp label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:7px}
 input[type=text],input[type=tel],textarea{
   display:block;width:100%;border:1.5px solid transparent;border-radius:14px;background:#f5f5f8;
@@ -129,7 +132,10 @@ section[data-page]{animation:in .2s ease}
         </div>
         <div class="inp">
           <label>班级</label>
-          <input type="text" id="f-cls" maxlength="8" placeholder="如 12班">
+          <div class="numrow">
+            <input type="text" id="f-cls" inputmode="numeric" placeholder="如 12" autocomplete="off">
+            <span>班</span>
+          </div>
         </div>
         <div id="clsPick" class="notice"></div>
         <div class="hint" id="h0"></div>
@@ -489,13 +495,15 @@ section[data-page]{animation:in .2s ease}
     wrap.className = 'chips';
     wrap.style.marginTop = '8px';
     options.forEach(function (c) {
+      var n = String(c).replace(/\D/g, '');
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip'; b.textContent = c;
+      b.type = 'button'; b.className = 'chip'; b.textContent = n + ' 班';
+      b.dataset.num = n;
       b.onclick = function () {
         var all = wrap.querySelectorAll('.chip');
         for (var i = 0; i < all.length; i++) all[i].setAttribute('data-on', '0');
         b.setAttribute('data-on', '1');
-        document.getElementById('f-cls').value = c;
+        document.getElementById('f-cls').value = n;
       };
       wrap.appendChild(b);
     });
@@ -505,9 +513,13 @@ section[data-page]{animation:in .2s ease}
   function doVerify() {
     var name = document.getElementById('f-name').value.trim();
     var picked = document.querySelector('#clsPick .chip[data-on="1"]');
-    var cls = (picked ? picked.textContent : document.getElementById('f-cls').value).trim();
+    var num = picked ? picked.dataset.num : document.getElementById('f-cls').value.replace(/\D/g, '');
     if (!name) { hint('h0', '写一下姓名'); return Promise.resolve(false); }
-    if (!cls) { hint('h0', '班级也填一下，如 12班'); return Promise.resolve(false); }
+    if (!num) { hint('h0', '班级填数字，比如 12'); return Promise.resolve(false); }
+    if (+num < 1 || +num > 40 || String(+num) !== String(num)) {
+      hint('h0', '班级只填数字，1 到 40 之间'); return Promise.resolve(false);
+    }
+    var cls = num + '班';
     hint('h0', '校验中…', true);
     return api('api/verify', { name: name, cls: cls }).then(function (r) {
       if (r.code === 'NEED_CLASS') {
@@ -531,7 +543,7 @@ section[data-page]{animation:in .2s ease}
         return false;
       }
       S.verified = true; S.notInList = false;
-      S.name = r.name; S.cls = r.cls; S.clsInput = cls;
+      S.name = r.name; S.cls = r.cls; S.clsInput = String(cls).replace(/\D/g, '');
       S.clsMatch = r.clsMatch; S.dup = !!r.dup;
       document.getElementById('clsPick').className = 'notice';
       document.getElementById('f-name').value = r.name;
@@ -570,7 +582,7 @@ section[data-page]{animation:in .2s ease}
     var btn = document.getElementById('btnNext');
     btn.disabled = true; btn.textContent = '提交中…';
     api('api/submit', {
-      name: S.name, cls: S.cls || S.clsInput, photo: photoData || '',
+      name: S.name, cls: S.cls || (S.clsInput ? S.clsInput + '班' : ''), photo: photoData || '',
       fields: {
         position: S.position, position2: S.position2,
         deviceTypes: S.types,
@@ -623,8 +635,14 @@ section[data-page]{animation:in .2s ease}
       save();
     };
     var cl = document.getElementById('f-cls');
-    cl.value = S.clsInput || '';
-    cl.oninput = function () { S.clsInput = this.value.trim(); save(); };
+    cl.value = String(S.clsInput || '').replace(/\D/g, '');
+    cl.oninput = function () {
+      var v = this.value.replace(/\D/g, '').slice(0, 2);
+      if (v !== this.value) this.value = v;
+      S.clsInput = v;
+      if (S.verified) { S.verified = false; }
+      save();
+    };
 
     chipList(document.getElementById('posList'), POSITIONS, 'position');
     chipList(document.getElementById('pos2List'), pos2Pool(), 'position2');
