@@ -38,10 +38,16 @@ echo "    Node $(node -v)  ($NODE_BIN)"
 # ---------- 2. 复制代码 ----------
 echo "==> 2/5 复制程序到 ${APP_DIR}"
 mkdir -p "${APP_DIR}/data/uploads"
-cp -f "${SRC_DIR}/server.js" "${APP_DIR}/"
-cp -f "${SRC_DIR}/config.example.json" "${APP_DIR}/"
-rm -rf "${APP_DIR}/public"
-cp -r "${SRC_DIR}/public" "${APP_DIR}/"
+if [ "${SRC_DIR}" = "${APP_DIR}" ]; then
+  # 源码目录就是运行目录（例如直接 clone 到 /opt/photoclub-signup）
+  # 这种情况一个文件都不用动，动了反而会把自己删掉
+  echo "    源码目录即运行目录，跳过复制"
+else
+  cp -f "${SRC_DIR}/server.js" "${APP_DIR}/"
+  cp -f "${SRC_DIR}/config.example.json" "${APP_DIR}/"
+  rm -rf "${APP_DIR}/public"
+  cp -r "${SRC_DIR}/public" "${APP_DIR}/"
+fi
 # 样例名单只在没有真实名单时补一份，绝不覆盖已有数据
 if [ ! -f "${APP_DIR}/data/whitelist.csv" ] && [ -f "${SRC_DIR}/data/whitelist.sample.csv" ]; then
   cp -f "${SRC_DIR}/data/whitelist.sample.csv" "${APP_DIR}/data/whitelist.csv"
