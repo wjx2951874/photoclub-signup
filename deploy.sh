@@ -47,6 +47,10 @@ else
   cp -f "${SRC_DIR}/config.example.json" "${APP_DIR}/"
   rm -rf "${APP_DIR}/public"
   cp -r "${SRC_DIR}/public" "${APP_DIR}/"
+  # 设备型号表（公开数据，随代码一起更新）
+  if [ -f "${SRC_DIR}/data/devices.json" ]; then
+    cp -f "${SRC_DIR}/data/devices.json" "${APP_DIR}/data/devices.json"
+  fi
 fi
 # 样例名单只在没有真实名单时补一份，绝不覆盖已有数据
 if [ ! -f "${APP_DIR}/data/whitelist.csv" ] && [ -f "${SRC_DIR}/data/whitelist.sample.csv" ]; then
