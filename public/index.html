@@ -311,7 +311,7 @@
   var cfg = {};
 
   /* ---------- 初始化 ---------- */
-  fetch('/api/config').then(function(r){ return r.json(); }).then(function(c){
+  fetch('api/config').then(function(r){ return r.json(); }).then(function(c){
     cfg = c;
     if (c.clubName) $('clubName').textContent = c.clubName;
     if (c.deadlineText) $('foot').textContent = '2026 招新 · ' + c.deadlineText;
@@ -336,7 +336,7 @@
     $('btnVerify').textContent = '核对中…';
     $('btnVerify').disabled = true;
 
-    fetch('/api/verify', {
+    fetch('api/verify', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ sid: sid })
@@ -482,7 +482,7 @@
     $('btnSubmit').textContent = '提交中…';
     $('btnSubmit').disabled = true;
 
-    fetch('/api/submit', {
+    fetch('api/submit', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body: JSON.stringify(payload)

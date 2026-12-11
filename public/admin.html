@@ -111,7 +111,7 @@
     var pwd = $('pwd').value;
     if (!pwd) { $('msg').textContent = '先输口令'; return; }
     $('btnLogin').textContent = '验证中…';
-    fetch('/api/admin/login', {
+    fetch('api/admin/login', {
       method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({password: pwd})
     }).then(function(r){ return r.json(); }).then(function(d){
@@ -127,7 +127,7 @@
   }
 
   function load(){
-    fetch('/api/admin/data?token=' + encodeURIComponent(token))
+    fetch('api/admin/data?token=' + encodeURIComponent(token))
       .then(function(r){
         if (r.status === 401) { sessionStorage.removeItem('adminToken'); throw new Error('401'); }
         return r.json();
@@ -152,7 +152,7 @@
             + '<td>' + (r.learn || []).map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</td>'
             + '<td class="hide-sm">' + (r.slot || []).join('<br>') + '</td>'
             + '<td class="hide-sm" style="color:var(--dim);white-space:nowrap">' + fmt(r.at) + '</td>'
-            + '<td>' + (r.photo ? '<a href="/' + r.photo + '" target="_blank"><img class="thumb" src="/' + r.photo + '"></a>' : '<span style="color:var(--dim)">—</span>') + '</td>'
+            + '<td>' + (r.photo ? '<a href="' + r.photo + '" target="_blank"><img class="thumb" src="' + r.photo + '"></a>' : '<span style="color:var(--dim)">—</span>') + '</td>'
             + '</tr>';
         });
         $('tbody').innerHTML = html || '<tr><td colspan="8" style="color:var(--dim);padding:26px">还没有人报名</td></tr>';
@@ -176,13 +176,13 @@
   $('btnRefresh').addEventListener('click', load);
 
   $('btnExport').addEventListener('click', function(){
-    window.location.href = '/api/admin/export?token=' + encodeURIComponent(token);
+    window.location.href = 'api/admin/export?token=' + encodeURIComponent(token);
   });
 
   $('btnToggle').addEventListener('click', function(){
     var closing = $('btnToggle').textContent.indexOf('关停') === 0;
     if (closing && !confirm('确定关停？关停后学生就打不开报名页了。')) return;
-    fetch('/api/admin/toggle', {
+    fetch('api/admin/toggle', {
       method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ token: token, closed: closing })
     }).then(function(r){ return r.json(); }).then(function(d){
