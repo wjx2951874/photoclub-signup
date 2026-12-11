@@ -236,8 +236,10 @@ section[data-page]{animation:in .2s ease}
         <img id="photoPrev" class="preview" hidden alt="作品预览">
       </div>
       <div class="q">
-        <div class="ql"><span>备注</span><em style="color:#a6a6ae">选填</em></div>
-        <textarea id="f-why" maxlength="300" placeholder="简单说说自己，比如长处、想负责什么"></textarea>
+        <div class="ql"><span>个人简历</span><em>必填</em></div>
+        <p class="qh">写自己的优势，为什么想报这个岗位。字数不限，写三四句就行。</p>
+        <textarea id="f-why" maxlength="600" placeholder="比如：会用手机拍人像，剪过班级视频，想学航拍……"></textarea>
+        <div class="hint" id="h6"></div>
       </div>
       <div class="q">
         <label class="check">
@@ -580,8 +582,10 @@ section[data-page]{animation:in .2s ease}
     }
     if (step === 3) {
       if (!S.contact) { hint('h4', '留个联系方式，面试要用'); return Promise.resolve(false); }
+      if (!String(S.why || '').trim()) { hint('h6', '简历这栏写两句，别空着'); return Promise.resolve(false); }
+      if (String(S.why).replace(/\s/g, '').length < 10) { hint('h6', '再多写几句，太短了看不出你的情况'); return Promise.resolve(false); }
       if (!S.noViolation) { hint('h5', '最后那个勾要打上'); return Promise.resolve(false); }
-      hint('h4', ''); hint('h5', ''); return Promise.resolve(true);
+      hint('h4', ''); hint('h5', ''); hint('h6', ''); return Promise.resolve(true);
     }
     return Promise.resolve(true);
   }
@@ -663,11 +667,11 @@ section[data-page]{animation:in .2s ease}
 
     var ct = document.getElementById('f-contact');
     ct.value = S.contact || '';
-    ct.oninput = function () { S.contact = this.value.trim(); save(); };
+    ct.oninput = function () { S.contact = this.value.trim(); hint('h4', ''); save(); };
 
     var wy = document.getElementById('f-why');
     wy.value = S.why || '';
-    wy.oninput = function () { S.why = this.value; save(); };
+    wy.oninput = function () { S.why = this.value; hint('h6', ''); save(); };
 
     var nv = document.getElementById('f-noviolation');
     nv.checked = !!S.noViolation;
