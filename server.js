@@ -462,7 +462,7 @@ const server = http.createServer(async (req, res) => {
         if (!checkToken(url.searchParams.get('token'))) {
           return send(res, 401, { ok: false, msg: '登录已过期' });
         }
-        const head = ['姓名', '班级', '名单内', '本人填写班级', '班级一致', '同名', '报名职位', '第二志愿', '设备类型', '品牌', '型号', '配件', '摄影经验', '后期能力', '每周时间', '周末外拍', '面试时段', '联系方式', '无违纪', '理由', '作品', '提交时间'];
+        const head = ['姓名', '班级', '名单内', '本人填写班级', '班级一致', '同名', '报名职位', '设备类型', '品牌', '型号', '配件', '摄影经验', '后期能力', '联系方式', '无违纪', '理由', '作品', '提交时间'];
         const rows = [head.map(csvCell).join(',')];
         for (const r of readAllAnswers()) {
           rows.push([

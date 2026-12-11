@@ -157,7 +157,7 @@
             + '<td style="font-weight:600">' + esc(r.name) + '</td>'
             + '<td>' + esc(r.cls) + (clsNote ? '<div style="font-size:11px;color:#ffa287">' + clsNote + '</div>' : '') + '</td>'
             + '<td>' + (r.notInList ? '<span class="tag" style="border-color:#ffa287;color:#ffa287">名单外</span>' : '<span style="color:var(--dim)">名单内</span>') + '</td>'
-            + '<td>' + esc(r.position) + (r.position2 ? '<div style="font-size:11px;color:var(--dim)">二：' + esc(r.position2) + '</div>' : '') + '</td>'
+            + '<td>' + esc(r.position) + '</td>'
             + '<td class="hide-sm">' + esc(dev) + ((r.gear || []).length ? '<div style="font-size:11px;color:var(--dim)">' + esc((r.gear || []).join('、')) + '</div>' : '') + '</td>'
             + '<td class="hide-sm">' + esc(r.experience || '') + ((r.skill || []).length ? '<div style="font-size:11px;color:var(--dim)">' + esc((r.skill || []).join('、')) + '</div>' : '') + '</td>'
             + '<td class="hide-sm">' + esc(r.contact || '') + '</td>'

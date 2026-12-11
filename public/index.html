@@ -157,14 +157,10 @@ section[data-page]{animation:in .2s ease}
   <section data-page="1" hidden>
     <div class="card">
       <div class="q">
-        <div class="ql"><span>第一志愿</span><em>必填</em></div>
+        <div class="ql"><span>想报的岗位</span><em>必填</em></div>
         <p class="qh">社长 1 名、副社长、摄影部部长、策划部部长、成员若干。所有人都要面试。</p>
         <div class="chips" id="posList"></div>
         <p class="qh" id="posDesc"></p>
-      </div>
-      <div class="q">
-        <div class="ql"><span>第二志愿</span><em style="color:#a6a6ae">选填</em></div>
-        <div class="chips" id="pos2List"></div>
       </div>
       <div class="hint" id="h1"></div>
     </div>
@@ -374,10 +370,6 @@ section[data-page]{animation:in .2s ease}
     });
   }
 
-  function pos2Pool() {
-    return POSITIONS.filter(function (v) { return v !== S.position; });
-  }
-
   var NEWBIE = '没拍过，纯新手';
   function applyCond() {
     var noExp = S.experience === NEWBIE;
@@ -402,13 +394,10 @@ section[data-page]{animation:in .2s ease}
 
   function refresh(key) {
     if (key === 'position') {
-      if (S.position2 === S.position) { S.position2 = ''; }
       chipList(document.getElementById('posList'), POSITIONS, 'position');
-      chipList(document.getElementById('pos2List'), pos2Pool(), 'position2');
       var pd = document.getElementById('posDesc');
       if (pd) pd.textContent = S.position ? POSDESC[S.position] || '' : '';
     }
-    if (key === 'position2') chipList(document.getElementById('pos2List'), pos2Pool(), 'position2');
     if (key === 'haveDev') { chipList(document.getElementById('haveList'), HAVE, 'haveDev'); applyCond(); }
     if (key === 'types') {
       chipList(document.getElementById('typeList'), TYPES, 'types', true);
@@ -629,7 +618,7 @@ section[data-page]{animation:in .2s ease}
     api('api/submit', {
       name: S.name, cls: S.cls || (S.clsInput ? S.clsInput + '班' : ''), photo: photoData || '',
       fields: {
-        position: S.position, position2: S.position2,
+        position: S.position, position2: '',
         deviceTypes: S.haveDev === '没有' ? ['没有设备'] : S.types,
         brands: S.devices.map(function (d) { return d.brand; }),
         models: S.devices.map(function (d) { return d.model; }),
@@ -691,7 +680,6 @@ section[data-page]{animation:in .2s ease}
     };
 
     chipList(document.getElementById('posList'), POSITIONS, 'position');
-    chipList(document.getElementById('pos2List'), pos2Pool(), 'position2');
     chipList(document.getElementById('expList'), EXP, 'experience');
     chipList(document.getElementById('skillList'), SKILL, 'skill', true);
     chipList(document.getElementById('haveList'), HAVE, 'haveDev');
