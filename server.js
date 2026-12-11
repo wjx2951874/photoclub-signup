@@ -307,7 +307,7 @@ const server = http.createServer(async (req, res) => {
         if (!people || !people.length) {
           return send(res, 200, {
             ok: false, code: 'NOT_FOUND', canContinue: true,
-            msg: '本名单只含东校区 2026 级，西校区暂不提供服务',
+            msg: '名单里没有这个名字，可以继续填写，报名会单独交给社长核对',
           });
         }
 

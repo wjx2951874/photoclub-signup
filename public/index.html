@@ -122,7 +122,7 @@ select{width:100%;font:inherit;font-size:15.5px;padding:12px 36px 12px 12px;bord
   <section data-page="0">
     <div class="card">
       <h2>先确认身份</h2>
-      <p class="sub">填姓名和班级，系统会和东校区 2026 级名单比一下，重名的会再问班级。</p>
+      <p class="sub">本次招新只面向东校区 2026 级。填姓名和班级，重名的会再问一次班级。</p>
       <div class="two">
         <div class="field">
           <div class="flabel"><span>姓名</span><span class="req">必填</span></div>
@@ -135,10 +135,9 @@ select{width:100%;font:inherit;font-size:15.5px;padding:12px 36px 12px 12px;bord
       </div>
       <div id="clsPick" class="notice"></div>
       <div id="noticeOut" class="notice">
-        <p><b>名单里没有找到这个名字。</b><br>
-          本名单只包含东校区 2026 级的同学，西校区目前暂不提供服务。<br>
-          如果你是东校区、只是名单有误，可以继续填写，这份报名会标记出来交给社长人工确认。</p>
-        <button type="button" id="btnContinue">我是东校区的，继续填写</button>
+        <p><b>这份名单里没有找到你的名字。</b><br>
+          没关系，同样可以报名，只是会单独交给社长核对一下。</p>
+        <button type="button" id="btnContinue">继续填写</button>
       </div>
       <div class="hint" id="h0"></div>
     </div>
@@ -698,7 +697,7 @@ select{width:100%;font:inherit;font-size:15.5px;padding:12px 36px 12px 12px;bord
       if (!S.cls) S.cls = S.clsInput;
       save();
       document.getElementById('noticeOut').className = 'notice';
-      hint('h0', '已记为名单外，报名会交给社长人工确认', true);
+      hint('h0', '', true);
       show(1);
     };
   }
