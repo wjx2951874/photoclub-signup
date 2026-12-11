@@ -6,140 +6,101 @@
 <title>莒县一中先锋摄影社 · 2026 招新报名</title>
 <style>
 :root{
-  --bg:#f2f2f7; --card:#ffffff; --ink:#0b0b0c; --sub:#8a8a8e;
-  --line:#e9e9ee; --blue:#0a84ff; --red:#ff3b30; --green:#34c759;
+  --bg:#f4f5f7; --card:#fff; --ink:#111114; --muted:#8b8b93;
+  --line:#ececf1; --blue:#2563eb; --bluebg:#eaf1ff; --red:#e5484d;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  -webkit-font-smoothing:antialiased}
-.wrap{max-width:600px;margin:0 auto;padding:0 0 118px}
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.wrap{max-width:600px;margin:0 auto;padding:0 0 120px}
 
-/* 顶部大标题 */
-.head{padding:26px 20px 0}
-.club{font-size:13px;color:var(--sub);letter-spacing:.2px}
-h1{font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.8px;margin:4px 0 0}
-.headline{display:flex;align-items:baseline;gap:7px;margin-top:7px;font-size:13px;color:var(--sub)}
-.headline b{font-weight:500;color:#3c3c43}
+.head{padding:30px 20px 0}
+.club{font-size:13px;color:var(--muted)}
+h1{font-size:31px;line-height:1.2;font-weight:800;letter-spacing:-1px;margin:6px 0 0}
+.lead{font-size:13.5px;color:#6b6b73;margin:8px 0 0;line-height:1.6}
 
-.progress{display:flex;align-items:center;gap:12px;padding:18px 20px 0}
-.bars{display:flex;gap:4px;flex:1}
-.bars i{flex:1;height:3px;border-radius:2px;background:#dcdce2;transition:background .3s}
-.bars i.on,.bars i.done{background:var(--ink)}
-.pnum{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.steps{display:flex;align-items:center;gap:8px;padding:20px 20px 0}
+.steps b{flex:1;height:5px;border-radius:3px;background:#e2e3e9;transition:background .3s}
+.steps b.on,.steps b.done{background:var(--blue)}
+.snum{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-left:4px}
 
-/* 卡片 */
-.card{background:var(--card);border-radius:18px;margin:16px 16px 0;overflow:hidden;
-  box-shadow:0 1px 2px rgba(0,0,0,.035)}
-.card h2{font-size:17px;font-weight:600;letter-spacing:-.2px;margin:0;padding:16px 16px 0}
-.card .sub{font-size:13px;color:var(--sub);line-height:1.5;margin:5px 0 0;padding:0 16px 12px}
-.card h2+.field{margin-top:2px}
+.card{background:var(--card);border-radius:22px;margin:16px 16px 0;padding:20px;
+  box-shadow:0 2px 10px rgba(17,17,20,.045)}
+.q{margin:0}
+.q+.q{margin-top:26px}
+.ql{font-size:15px;font-weight:600;letter-spacing:-.2px;display:flex;align-items:baseline;gap:6px}
+.ql em{font-style:normal;color:var(--red);font-size:12.5px;font-weight:400}
+.qh{font-size:12.5px;color:var(--muted);margin:5px 0 0;line-height:1.55}
 
-/* 输入行 */
-.field{margin:0;padding:10px 0 9px;border-top:.5px solid var(--line)}
-.field.plain{padding:0}
-.two .field:first-child,.field:first-of-type{border-top:0}
-.card .sub+.field{border-top:0}
-.flabel{font-size:13px;color:var(--sub);display:flex;gap:6px;align-items:baseline;
-  padding:0 16px;margin:0 0 1px}
-.field.plain .flabel{padding:11px 16px 0}
-.flabel .req{color:var(--red)}
-.flabel .tag{color:#b6b6bb;font-size:12px}
+.inp{margin-top:12px}
+.inp label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:7px}
 input[type=text],input[type=tel],textarea{
-  display:block;width:calc(100% - 32px);margin:0 16px;border:0;border-radius:0;background:none;
-  font:inherit;font-size:17px;line-height:1.35;padding:3px 0 0;color:var(--ink);outline:none;
-  -webkit-appearance:none;letter-spacing:-.2px}
-textarea{resize:none;min-height:60px;line-height:1.5;padding-bottom:4px}
-input::placeholder,textarea::placeholder{color:#c2c2c7}
+  display:block;width:100%;border:1.5px solid transparent;border-radius:14px;background:#f5f5f8;
+  font:inherit;font-size:16.5px;padding:13px 14px;color:var(--ink);outline:none;
+  -webkit-appearance:none;transition:border-color .15s,background .15s}
+input[type=text]:focus,input[type=tel]:focus,textarea:focus{background:#fff;border-color:var(--blue)}
+textarea{resize:none;min-height:76px;line-height:1.55}
+input::placeholder,textarea::placeholder{color:#b7b7bf}
 
-/* 选项行 */
-.opt{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 16px;font-size:17px;
-  cursor:pointer;border-bottom:.5px solid var(--line);letter-spacing:-.2px}
-.opt:last-child,.opt.last{border-bottom:0}
-.opt input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
-.opt span{flex:1}
-.opt::after{content:"✓";font-size:16px;font-weight:600;color:transparent;transition:color .15s}
-.opt[data-on="1"]::after{color:var(--blue)}
-.opt[data-on="1"]{color:var(--ink);font-weight:500}
-.inline .field{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 16px;
-  border-top:.5px solid var(--line)}
-.inline .field:first-child{border-top:0}
-.inline .flabel{padding:0;margin:0;font-size:16.5px;color:var(--ink);flex:0 0 auto;gap:4px}
-.inline .flabel .req{font-size:12px}
-.inline input{flex:1;width:auto;margin:0;padding:0;font-size:17px}
-.facts .field{border-top:0;padding:6px 0 8px}
-.fv{font-size:15px;line-height:1.65;padding:0 16px;color:#1c1c1e}
-.two{display:grid;grid-template-columns:1fr 1fr;column-gap:0}
-.two .opt{padding:0 16px;font-size:16px;min-height:48px}
-.two .opt:nth-child(odd){border-right:.5px solid var(--line)}
-.one{grid-template-columns:1fr}
-.one .opt:nth-child(odd){border-right:0}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.chip{border:1.5px solid #e8e8ee;background:#fff;border-radius:999px;font:inherit;font-size:14.5px;
+  color:#2a2a30;padding:9px 15px;cursor:pointer;transition:all .14s;line-height:1.2}
+.chip[data-on="1"]{background:var(--bluebg);border-color:var(--blue);color:#1d4ed8;font-weight:600}
+.chip:active{transform:scale(.97)}
 
-/* 提示 */
-.hint{font-size:13px;color:var(--red);margin:8px 20px 0;min-height:16px}
-.hint.ok{color:var(--green)}
+.hint{font-size:13px;color:var(--red);margin:10px 4px 0;min-height:17px}
+.hint.ok{color:#12a150}
 
-/* 提醒卡 */
 .notice{display:none}
-.notice.on{display:block;border-top:.5px solid var(--line)}
-.notice p{margin:0;padding:12px 16px 4px;font-size:13.5px;line-height:1.6;color:#3c3c43}
-.notice p b{font-weight:600;color:var(--ink)}
-.notice button{width:100%;border:0;background:none;font:inherit;font-size:16px;color:var(--blue);
-  padding:8px 16px 14px;text-align:left;cursor:pointer;letter-spacing:-.2px}
-#clsPick p{padding-bottom:2px}
-#clsPick .opt{padding:0 16px}
+.notice.on{display:block;margin-top:14px;padding:13px 14px;background:#f5f5f8;border-radius:14px}
 
-/* 设备 */
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 0}
-.chip{display:inline-flex;align-items:center;gap:7px;font-size:14px;background:#eef0f5;
-  border-radius:999px;padding:6px 11px}
-.chip button{border:0;background:none;padding:0;color:#9a9aa0;font-size:15px;line-height:1;cursor:pointer}
-.empty{font-size:13px;color:#b6b6bb}
-.devbox{padding:12px 16px 16px;border-top:.5px solid var(--line);margin-top:12px}
-.devbox .cap{font-size:12px;color:var(--sub);margin-bottom:8px}
-select{width:calc(100% - 32px);margin:0 16px 12px;font:inherit;font-size:16px;padding:11px 34px 11px 12px;border:0;border-radius:12px;
-  background:#eef0f5;color:var(--ink);outline:none;-webkit-appearance:none;
-  background-image:linear-gradient(45deg,transparent 50%,#8a8a8e 50%),linear-gradient(135deg,#8a8a8e 50%,transparent 50%);
-  background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;
+.devbox{margin-top:14px}
+select{width:100%;font:inherit;font-size:15.5px;padding:12px 34px 12px 13px;border:1.5px solid transparent;
+  border-radius:14px;background:#f5f5f8;color:var(--ink);outline:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#8b8b93 50%),linear-gradient(135deg,#8b8b93 50%,transparent 50%);
+  background-position:calc(100% - 19px) 22px,calc(100% - 14px) 22px;
   background-size:5px 5px;background-repeat:no-repeat}
-.devbox input[type=text]{background:#eef0f5;border-radius:12px;padding:11px 12px;margin-top:8px;font-size:16px}
-.mlist{max-height:196px;overflow:auto;margin-top:10px;border-radius:12px;background:#f7f7fa}
+.devbox input[type=text]{margin-top:9px;background:#f5f5f8;border-radius:14px;padding:12px 13px;font-size:15.5px}
+.mlist{max-height:190px;overflow:auto;margin-top:9px;border-radius:14px;background:#fafafc}
 .mlist button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;
-  font-size:16px;color:var(--ink);padding:12px;border-bottom:.5px solid var(--line);cursor:pointer}
+  font-size:15.5px;color:var(--ink);padding:12px 13px;border-bottom:1px solid #f0f0f4;cursor:pointer}
 .mlist button:last-child{border-bottom:0}
-.mlist button:active{background:#ececf1}
-.mlist .tipx{font-size:13px;color:#a8a8ad;padding:12px}
+.mlist .tipx{font-size:13px;color:#a6a6ae;padding:12px 13px}
+.picked{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.picked .chip{background:#f5f5f8;border-color:#ececf1;color:#3a3a42;font-weight:400}
+.picked .chip b{font-weight:600;margin-left:6px;color:#a6a6ae;cursor:pointer}
 
-/* 上传 */
-.upload{display:flex;align-items:center;justify-content:center;margin:0;padding:18px;
-  font-size:17px;color:var(--blue);cursor:pointer}
-.preview{max-width:calc(100% - 32px);max-height:220px;display:block;margin:0 auto 16px;border-radius:12px}
+.upload{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:13px;
+  border:1.5px dashed #dcdce4;border-radius:16px;padding:22px;font-size:14.5px;color:#7c7c86;cursor:pointer}
+.upload:active{background:#fafafc}
+.preview{max-width:100%;max-height:220px;display:block;margin:12px auto 0;border-radius:14px}
 
-/* 底部 */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.82);
-  backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid rgba(0,0,0,.07)}
-.bar .inner{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:6px;
-  padding:9px 16px calc(9px + env(safe-area-inset-bottom))}
-.bar button.back{border:0;background:none;color:var(--blue);font:inherit;font-size:17px;
-  padding:12px 10px;cursor:pointer;letter-spacing:-.2px}
-.bar button.next{flex:1;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;
-  font-size:17px;font-weight:600;padding:15px;cursor:pointer;letter-spacing:-.2px;
-  transition:opacity .2s}
-.bar button.next:disabled{opacity:.35}
+.check{display:flex;align-items:flex-start;gap:11px;margin-top:6px;font-size:14px;line-height:1.55;cursor:pointer;color:#3a3a42}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--blue);flex:0 0 auto}
 
-.foot{font-size:12px;color:#a8a8ad;text-align:center;line-height:1.8;margin:26px 20px 0}
-.resume{font-size:13px;color:#3c3c43;background:var(--card);border-radius:14px;
-  margin:12px 16px 0;padding:13px 16px;line-height:1.5}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(16px);border-top:1px solid #eeeef3}
+.bar .inner{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:10px;
+  padding:11px 16px calc(11px + env(safe-area-inset-bottom))}
+.bar .back{border:0;background:none;color:#7c7c86;font:inherit;font-size:15px;padding:10px 12px;cursor:pointer}
+.bar .next{flex:1;border:0;border-radius:16px;background:var(--blue);color:#fff;font:inherit;
+  font-size:16.5px;font-weight:600;padding:15px;cursor:pointer;letter-spacing:.2px}
+.bar .next:disabled{opacity:.45}
+
+.foot{font-size:12px;color:#a6a6ae;text-align:center;line-height:1.9;margin-top:24px}
+.resume{font-size:13px;color:#3a3a42;background:#fff;border-radius:14px;margin:14px 16px 0;
+  padding:13px 15px;box-shadow:0 2px 8px rgba(17,17,20,.04)}
 .resume a{color:var(--blue);text-decoration:none;cursor:pointer}
 
-.finish{padding:34px 20px 30px;text-align:center}
-.finish .mark{font-size:19px;font-weight:600;letter-spacing:-.2px}
-.finish .mark::before{content:"✓";display:block;font-size:34px;color:var(--green);margin-bottom:6px}
-.finish .who{font-size:15px;color:#3c3c43;margin:10px 0 6px}
-.finish .sub{font-size:13px;color:var(--sub);line-height:1.7;padding:0}
+.finish{text-align:center;padding:34px 22px 30px}
+.finish .ic{width:56px;height:56px;border-radius:50%;background:#e8f8ee;color:#12a150;
+  display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 14px}
+.finish h2{font-size:19px;font-weight:700;margin:0;letter-spacing:-.3px}
+.finish .who{font-size:14.5px;color:#5b5b64;margin:10px 0 0}
+.finish .sub{font-size:13px;color:var(--muted);line-height:1.75;margin:10px 0 0}
 
-section[data-page]{animation:in .22s ease}
-@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+section[data-page]{animation:in .2s ease}
+@keyframes in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -147,12 +108,12 @@ section[data-page]{animation:in .22s ease}
   <div class="head">
     <div class="club" id="clubLine">莒县一中 · 先锋摄影社</div>
     <h1>2026 招新报名</h1>
-    <div class="headline"><b>东校区 高一</b><span>·</span><span id="deadline">截止时间见通知</span></div>
+    <div class="lead" id="leadLine">本次只收东校区的同学，大概两分钟填完。</div>
   </div>
 
-  <div class="progress">
-    <div class="bars" id="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="pnum" id="pnum">1 / 6</div>
+  <div class="steps">
+    <b></b><b></b><b></b><b></b>
+    <span class="snum" id="pnum">1 / 4</span>
   </div>
 
   <div id="resumeBar" class="resume" style="display:none"></div>
@@ -160,189 +121,167 @@ section[data-page]{animation:in .22s ease}
   <!-- 1 身份 -->
   <section data-page="0">
     <div class="card">
-      <h2>先确认身份</h2>
-      <p class="sub">本次报名只针对东校区，其他校区的同学请不要填写。</p>
-      <div class="inline">
-        <div class="field">
-          <div class="flabel"><span>姓名</span><span class="req">必填</span></div>
-          <input type="text" id="f-name" maxlength="12" placeholder="学籍上的写法">
+      <div class="q">
+        <div class="ql"><span>你是谁</span></div>
+        <p class="qh">写学籍上的名字，方便面试找到人。</p>
+        <div class="inp">
+          <label>姓名</label>
+          <input type="text" id="f-name" maxlength="12" placeholder="例如 张小明">
         </div>
-        <div class="field">
-          <div class="flabel"><span>班级</span><span class="req">必填</span></div>
-          <input type="text" id="f-cls" maxlength="8" placeholder="如 12班">
+        <div class="inp">
+          <label>班级</label>
+          <input type="text" id="f-cls" maxlength="8" placeholder="例如 12班">
         </div>
+        <div id="clsPick" class="notice"></div>
+        <div class="hint" id="h0"></div>
       </div>
-      <div id="clsPick" class="notice"></div>
-      <div id="noticeOut" class="notice">
-        <p><b>提醒一下：本次报名只针对东校区。</b><br>
-          如果你不是东校区的同学，请不要继续填写。</p>
-        <button type="button" id="btnContinue">我是东校区的，继续填写</button>
-      </div>
-      <div class="hint" id="h0"></div>
     </div>
 
-    <div class="card facts">
-      <h2>这次招什么</h2>
-      <div class="field">
-        <div class="flabel"><span>职位</span></div>
-        <div class="fv">社长 1 名 · 副社长 · 摄影部部长 · 策划部部长 · 成员若干</div>
-      </div>
-      <div class="field">
-        <div class="flabel"><span>流程</span></div>
-        <div class="fv">填表 → 面试 → 名单公布，所有报名的人都要面试</div>
-      </div>
-      <div class="field">
-        <div class="flabel"><span>设备</span></div>
-        <div class="fv">没有相机也能报，社团器材可以借</div>
+    <div class="card">
+      <div class="q">
+        <div class="ql"><span>这次招什么</span></div>
+        <p class="qh">社长 1 名 · 副社长 · 摄影部部长 · 策划部部长 · 成员若干。所有人填完都要面一次，没器材也能报，社团的可以借着用。</p>
       </div>
     </div>
   </section>
 
-  <!-- 2 职位 -->
+  <!-- 2 想报什么 -->
   <section data-page="1" hidden>
     <div class="card">
-      <h2>想报哪个职位</h2>
-      <p class="sub">只能选一个。报社长、副社长、部长的会单独聊一次。</p>
-      <div class="field plain">
-        <div class="flabel"><span>第一志愿</span><span class="req">必填</span></div>
-        <div id="posList"></div>
+      <div class="q">
+        <div class="ql"><span>第一志愿</span><em>必选</em></div>
+        <p class="qh">只能选一个。</p>
+        <div class="chips" id="posList"></div>
       </div>
-      <div class="field">
-        <div class="flabel"><span>第二志愿</span><span class="tag">可不填</span></div>
-        <select id="f-pos2"></select>
+      <div class="q">
+        <div class="ql"><span>第二志愿</span><em style="color:#a6a6ae">可不选</em></div>
+        <div class="chips" id="pos2List"></div>
       </div>
       <div class="hint" id="h1"></div>
+    </div>
+
+    <div class="card">
+      <div class="q">
+        <div class="ql"><span>摄影经验</span><em>必选</em></div>
+        <div class="chips" id="expList"></div>
+      </div>
+      <div class="q">
+        <div class="ql"><span>会不会后期</span><em style="color:#a6a6ae">可多选</em></div>
+        <div class="chips" id="skillList"></div>
+      </div>
+      <div class="hint" id="h3"></div>
     </div>
   </section>
 
   <!-- 3 设备 -->
   <section data-page="2" hidden>
     <div class="card">
-      <h2>手上有什么设备</h2>
-      <p class="sub">选你实际能用的，多选。没有设备就选「暂时没有」，不影响报名。</p>
-      <div class="field plain">
-        <div class="flabel"><span>设备类型</span><span class="req">必填</span></div>
-        <div id="typeList" class="two"></div>
+      <div class="q">
+        <div class="ql"><span>手上有什么设备</span><em>必选</em></div>
+        <p class="qh">能用的都选上，没有就选「暂时没有」。</p>
+        <div class="chips" id="typeList"></div>
+        <div class="hint" id="h2"></div>
       </div>
-      <div class="hint" id="h2"></div>
     </div>
 
     <div class="card" id="devArea">
-      <h2>具体机型</h2>
-      <p class="sub">先选品牌，再挑型号，型号可以直接搜。有几台就加几台。</p>
-      <div class="chips" id="devChips"></div>
-      <div class="devbox">
-        <div class="cap">添加一台</div>
-        <select id="brandSel"></select>
-        <input type="text" id="modelSearch" placeholder="搜型号，如 R50 / A7M4 / Mavic" style="margin-top:10px">
-        <div class="mlist" id="modelList"></div>
-        <div id="customBox" style="display:none;margin-top:10px">
-          <input type="text" id="customModel" placeholder="直接写品牌和型号，如 富士 X-T30 II">
+      <div class="q">
+        <div class="ql"><span>具体机型</span><em style="color:#a6a6ae">可不填</em></div>
+        <p class="qh">先选品牌，再挑型号，型号能直接搜。有几台加几台。</p>
+        <div class="picked" id="devChips"></div>
+        <div class="devbox">
+          <select id="brandSel"></select>
+          <input type="text" id="modelSearch" placeholder="搜型号，如 R50 / A7M4 / Ace Pro">
+          <div class="mlist" id="modelList"></div>
+          <div id="customBox" style="display:none">
+            <input type="text" id="customModel" placeholder="直接写品牌和型号，如 富士 X-T30 II">
+          </div>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <h2>手上还有什么</h2>
-      <p class="sub">镜头、架子、灯之类的，多选，没有就跳过。</p>
-      <div id="gearList" class="two" style="margin-top:6px"></div>
+      <div class="q">
+        <div class="ql"><span>手上还有什么</span><em style="color:#a6a6ae">可多选</em></div>
+        <p class="qh">镜头、架子、灯之类的，没有就跳过。</p>
+        <div class="chips" id="gearList"></div>
+      </div>
     </div>
   </section>
 
-  <!-- 4 经历 -->
+  <!-- 4 时间与提交 -->
   <section data-page="3" hidden>
     <div class="card">
-      <h2>拍过什么</h2>
-      <p class="sub">不用谦虚也不用吹，写实一点，面试好聊。</p>
-      <div class="field plain">
-        <div class="flabel"><span>摄影经验</span><span class="req">必填</span></div>
-        <div id="expList"></div>
+      <div class="q">
+        <div class="ql"><span>每周能投入多久</span><em>必选</em></div>
+        <div class="chips" id="hoursList"></div>
       </div>
-      <div class="hint" id="h3"></div>
-    </div>
-
-    <div class="card">
-      <h2>会不会后期</h2>
-      <p class="sub">多选，一个都不会也没关系，进来可以学。</p>
-      <div id="skillList" class="two" style="margin-top:6px"></div>
-    </div>
-  </section>
-
-  <!-- 5 时间 -->
-  <section data-page="4" hidden>
-    <div class="card">
-      <h2>时间安排</h2>
-      <p class="sub">社团活动一般在下午课后和周末，先看看自己排不排得开。</p>
-      <div class="field plain">
-        <div class="flabel"><span>每周能投入的时间</span><span class="req">必填</span></div>
-        <div id="hoursList"></div>
+      <div class="q">
+        <div class="ql"><span>周末外拍</span><em>必选</em></div>
+        <div class="chips" id="weekendList"></div>
       </div>
-      <div class="field plain">
-        <div class="flabel"><span>周末外拍</span><span class="req">必填</span></div>
-        <div id="weekendList"></div>
+      <div class="q">
+        <div class="ql"><span>什么时候能来面试</span><em style="color:#a6a6ae">可多选</em></div>
+        <div class="chips" id="slotList"></div>
       </div>
-      <div class="field plain">
-        <div class="flabel"><span>能来面试的时段</span><span class="tag">可多选</span></div>
-        <div id="slotList" class="two"></div>
-      </div>
-      <div class="field">
-        <div class="flabel"><span>联系方式</span><span class="req">必填</span><span class="tag">手机号或 QQ</span></div>
-        <input type="tel" id="f-contact" maxlength="24" placeholder="通知面试用，写常用的">
+      <div class="q">
+        <div class="inp">
+          <label>联系方式 · 手机号或 QQ</label>
+          <input type="tel" id="f-contact" maxlength="24" placeholder="面试通知会发到这里">
+        </div>
       </div>
       <div class="hint" id="h4"></div>
     </div>
-  </section>
-
-  <!-- 6 作品 -->
-  <section data-page="5" hidden>
-    <div class="card">
-      <h2>带一张作品</h2>
-      <p class="sub">自己拍的就行，手机拍的也算。没有可以跳过，不影响报名。</p>
-      <label class="upload" id="uploadBox">
-        <span id="uploadText">点这里选一张照片</span>
-        <input type="file" accept="image/*" id="f-photo" hidden>
-      </label>
-      <img id="photoPrev" class="preview" hidden alt="作品预览">
-    </div>
 
     <div class="card">
-      <h2>说两句</h2>
-      <div class="field">
-        <div class="flabel"><span>为什么想进摄影社</span><span class="tag">可不填</span></div>
+      <div class="q">
+        <div class="ql"><span>带一张你拍的照片</span><em style="color:#a6a6ae">可不传</em></div>
+        <p class="qh">手机拍的也行，不传不影响报名。</p>
+        <label class="upload" id="uploadBox">
+          <span id="uploadText">选择照片</span>
+          <input type="file" accept="image/*" id="f-photo" hidden>
+        </label>
+        <img id="photoPrev" class="preview" hidden alt="作品预览">
+      </div>
+      <div class="q">
+        <div class="ql"><span>想说点什么</span><em style="color:#a6a6ae">可不填</em></div>
         <textarea id="f-why" maxlength="300" placeholder="想拍什么、想学什么，一两句就行"></textarea>
       </div>
-      <label class="opt" style="margin-top:14px;border-bottom:0">
-        <input type="checkbox" id="f-noviolation">
-        <span style="font-size:14.5px">在校期间没有违纪记录，以上填写属实</span>
-      </label>
+      <div class="q">
+        <label class="check">
+          <input type="checkbox" id="f-noviolation">
+          <span>在校期间没有违纪记录，上面填的都是真的</span>
+        </label>
+      </div>
       <div class="hint" id="h5"></div>
     </div>
   </section>
 
   <!-- 完成 -->
-  <section data-page="6" hidden>
+  <section data-page="4" hidden>
     <div class="card finish">
-      <div class="mark">报名已提交</div>
+      <div class="ic">✓</div>
+      <h2>报名提交成功</h2>
       <div class="who" id="doneWho"></div>
-      <div class="sub">面试时间会在班里或群里通知。<br>填错了直接找社长改，不要重复提交。</div>
+      <div class="sub">面试时间会在班里通知你。<br>填错了找社长改，别重复提交。</div>
     </div>
   </section>
 
-  <div class="foot">莒县一中先锋摄影社 · 成立于 2009 年<br>填写过程自动保存，中途退出可以接着填</div>
+  <div class="foot">莒县一中先锋摄影社 · 成立于 2009 年<br>填写会自动保存，中途退出能接着填</div>
 </div>
 
 <div class="bar" id="bar">
   <div class="inner">
     <button class="back" id="btnPrev">上一步</button>
-    <button class="next" id="btnNext">下一步</button>
+    <button class="next" id="btnNext">继续</button>
   </div>
 </div>
 
 <script>
 (function () {
-  var KEY = 'photoclub-draft-v2';
+  var KEY = 'photoclub-draft-v3';
   var MAXKB = 800;
-  var TOTAL = 6;
+  var TOTAL = 4;
 
   function api(p, body) {
     return fetch(p, body ? {
@@ -355,11 +294,11 @@ section[data-page]{animation:in .22s ease}
     '手机', '稳定器', '其他', '暂时没有'];
   var GEAR = ['套机镜头', '定焦镜头', '长焦 / 望远镜头', '广角镜头', '三脚架', '闪光灯', '补光灯',
     '麦克风', 'ND 滤镜', '电脑（能修图）'];
-  var EXP = ['没拍过，纯新手', '用手机随手拍过', '自己摸索过一段时间', '跟过社团 / 课程学过', '接过活 / 拍过活动'];
-  var SKILL = ['Lightroom', 'Photoshop', 'Snapseed / 醒图', '剪映', 'Premiere / Final Cut', '达芬奇',
-    'Luminar / 像素蛋糕', '不会后期，想学', '只调手机自带滤镜'];
+  var EXP = ['没拍过，纯新手', '手机随手拍过', '自己摸索过', '跟社团 / 课程学过', '接过活 / 拍过活动'];
+  var SKILL = ['Lightroom', 'Photoshop', 'Snapseed / 醒图', '剪映', 'Premiere / FCP', '达芬奇',
+    'Luminar / 像素蛋糕', '不会后期，想学', '只调手机滤镜'];
   var HOURS = ['每周 1 小时以内', '每周 2–4 小时', '每周 5–8 小时', '每周 8 小时以上'];
-  var WEEKEND = ['基本都能来', '偶尔能来', '周末要上课 / 有事，来不了'];
+  var WEEKEND = ['基本都能来', '偶尔能来', '周末有事，来不了'];
   var SLOT = ['周中 午休', '周中 下午课后', '周六上午', '周六下午', '周日上午', '周日下午'];
 
   var S = {
@@ -373,13 +312,10 @@ section[data-page]{animation:in .22s ease}
   };
   var photoData = '';
 
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
-  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
   function load() {
     try {
-      var raw = localStorage.getItem(KEY);
-      if (!raw) return false;
+      var raw = localStorage.getItem(KEY); if (!raw) return false;
       var c = JSON.parse(raw);
       for (var k in c) if (k in S) S[k] = c[k];
       return !!S.verified;
@@ -387,64 +323,63 @@ section[data-page]{animation:in .22s ease}
   }
   function clearDraft() { try { localStorage.removeItem(KEY); } catch (e) { } }
 
-  function radios(el, arr, key) {
+  /* ----- chip 渲染 ----- */
+  function chipList(el, arr, key, multi, exclusive) {
+    if (!el) return;
     el.innerHTML = '';
     arr.forEach(function (v) {
-      var l = document.createElement('label');
-      l.className = 'opt';
-      var i = document.createElement('input');
-      i.type = 'radio'; i.name = 'r_' + key; i.value = v; i.checked = S[key] === v;
-      l.setAttribute('data-on', i.checked ? '1' : '0');
-      i.onchange = function () {
-        S[key] = v; save();
-        var all = el.querySelectorAll('.opt');
-        for (var k = 0; k < all.length; k++) all[k].setAttribute('data-on', '0');
-        l.setAttribute('data-on', '1');
-      };
-      var s = document.createElement('span'); s.textContent = v;
-      l.appendChild(i); l.appendChild(s); el.appendChild(l);
-    });
-  }
-  function checks(el, arr, key, exclusive) {
-    el.innerHTML = '';
-    arr.forEach(function (v) {
-      var l = document.createElement('label');
-      l.className = 'opt';
-      var i = document.createElement('input');
-      i.type = 'checkbox'; i.value = v; i.checked = S[key].indexOf(v) >= 0;
-      l.setAttribute('data-on', i.checked ? '1' : '0');
-      i.onchange = function () {
-        var a = S[key].slice();
-        if (i.checked) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = v;
+      var on = multi ? (S[key] || []).indexOf(v) >= 0 : S[key] === v;
+      b.setAttribute('data-on', on ? '1' : '0');
+      b.onclick = function () {
+        if (multi) {
+          var a = (S[key] || []).slice();
           if (exclusive && v === exclusive) a = [];
           else if (exclusive) a = a.filter(function (x) { return x !== exclusive; });
-          if (a.indexOf(v) < 0) a.push(v);
+          var i = a.indexOf(v);
+          if (i >= 0) a.splice(i, 1); else a.push(v);
+          S[key] = a;
         } else {
-          a = a.filter(function (x) { return x !== v; });
+          S[key] = (S[key] === v) ? '' : v;
         }
-        S[key] = a; save(); rerender(key);
+        save();
+        refresh(key);
       };
-      var s = document.createElement('span'); s.textContent = v;
-      l.appendChild(i); l.appendChild(s); el.appendChild(l);
+      el.appendChild(b);
     });
-    var kids = el.children, n = kids.length;
-    for (var k = 0; k < n; k++) {
-      if (n % 2 === 0 ? (k >= n - 2) : (k === n - 1)) kids[k].classList.add('last');
-    }
   }
-  function rerender(key) {
+
+  function pos2Pool() {
+    return POSITIONS.filter(function (v) { return v !== S.position; });
+  }
+
+  function refresh(key) {
+    if (key === 'position') {
+      if (S.position2 === S.position) { S.position2 = ''; }
+      chipList(document.getElementById('posList'), POSITIONS, 'position');
+      chipList(document.getElementById('pos2List'), pos2Pool(), 'position2');
+    }
+    if (key === 'position2') chipList(document.getElementById('pos2List'), pos2Pool(), 'position2');
     if (key === 'types') {
-      checks(document.getElementById('typeList'), TYPES, 'types', '暂时没有');
+      chipList(document.getElementById('typeList'), TYPES, 'types', true, '暂时没有');
       document.getElementById('devArea').style.display = S.types.indexOf('暂时没有') >= 0 ? 'none' : '';
       buildBrands();
     }
-    if (key === 'gear') checks(document.getElementById('gearList'), GEAR, 'gear');
-    if (key === 'skill') checks(document.getElementById('skillList'), SKILL, 'skill');
-    if (key === 'slot') checks(document.getElementById('slotList'), SLOT, 'slot');
+    if (key === 'gear') chipList(document.getElementById('gearList'), GEAR, 'gear', true);
+    if (key === 'skill') chipList(document.getElementById('skillList'), SKILL, 'skill', true);
+    if (key === 'experience') chipList(document.getElementById('expList'), EXP, 'experience');
+    if (key === 'hours') chipList(document.getElementById('hoursList'), HOURS, 'hours');
+    if (key === 'weekend') chipList(document.getElementById('weekendList'), WEEKEND, 'weekend');
+    if (key === 'slot') chipList(document.getElementById('slotList'), SLOT, 'slot', true);
   }
 
+  /* ----- 设备 ----- */
   var DEV = { brands: [], models: [] };
   function normType(t) { return (t === '胶片单反' || t === '胶片旁轴') ? '胶片机' : t; }
+
   function buildBrands() {
     var sel = document.getElementById('brandSel');
     if (!sel) return;
@@ -458,12 +393,12 @@ section[data-page]{animation:in .22s ease}
     avail.forEach(function (b) {
       var o = document.createElement('option'); o.value = b.name; o.textContent = b.name; sel.appendChild(o);
     });
-    var o2 = document.createElement('option');
-    o2.value = '__other'; o2.textContent = '其他 / 列表里没有';
+    var o2 = document.createElement('option'); o2.value = '__other'; o2.textContent = '其他 / 列表里没有';
     sel.appendChild(o2);
     if (cur) sel.value = cur;
     drawModels();
   }
+
   function drawModels() {
     var brand = document.getElementById('brandSel').value;
     var q = (document.getElementById('modelSearch').value || '').trim().toLowerCase();
@@ -478,7 +413,7 @@ section[data-page]{animation:in .22s ease}
       if (q && (m.brand + ' ' + m.model).toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
-    if (!brand && !q) { list.innerHTML = '<div class="tipx">先选品牌，或者直接搜型号</div>'; return; }
+    if (!brand && !q) { list.innerHTML = '<div class="tipx">先选品牌，或直接搜型号</div>'; return; }
     if (!pool.length) { list.innerHTML = '<div class="tipx">没找到，换个词或选「其他」</div>'; return; }
     pool.slice(0, 40).forEach(function (m) {
       var b = document.createElement('button');
@@ -488,81 +423,92 @@ section[data-page]{animation:in .22s ease}
       list.appendChild(b);
     });
   }
+
   function addDevice(brand, model) {
     var line = brand + ' ' + model;
     if (S.devices.some(function (d) { return d.brand + ' ' + d.model === line; })) {
       hint('h2', '这台已经加过了'); return;
     }
     S.devices.push({ brand: brand, model: model });
-    save(); drawChips(); hint('h2', '', true);
+    save(); drawPicked(); hint('h2', '', true);
   }
-  function drawChips() {
+
+  function drawPicked() {
     var box = document.getElementById('devChips');
+    if (!box) return;
     box.innerHTML = '';
     if (!S.devices.length) {
-      box.innerHTML = '<span class="empty" style="margin:0">还没添加，没设备可以不加</span>';
-      return;
+      var e = document.createElement('span');
+      e.className = 'chip';
+      e.style.color = '#a6a6ae';
+      e.textContent = '还没加';
+      box.appendChild(e); return;
     }
     S.devices.forEach(function (d, i) {
       var c = document.createElement('span');
       c.className = 'chip';
-      c.appendChild(document.createTextNode(d.brand + ' ' + d.model));
-      var x = document.createElement('button');
-      x.type = 'button'; x.textContent = '×';
-      x.onclick = function () { S.devices.splice(i, 1); save(); drawChips(); };
+      c.setAttribute('data-on', '1');
+      c.textContent = d.brand + ' ' + d.model;
+      var x = document.createElement('b');
+      x.textContent = '×';
+      x.onclick = function () { S.devices.splice(i, 1); save(); drawPicked(); };
       c.appendChild(x); box.appendChild(c);
     });
   }
 
+  /* ----- 步骤 ----- */
   function show(step) {
     S.step = step; save();
     var secs = document.querySelectorAll('section[data-page]');
     for (var i = 0; i < secs.length; i++) secs[i].hidden = (+secs[i].dataset.page) !== step;
-    var bars = document.querySelectorAll('#bars i');
+    var bars = document.querySelectorAll('.steps b');
     for (var j = 0; j < bars.length; j++) bars[j].className = j < step ? 'done' : (j === step ? 'on' : '');
     document.getElementById('pnum').textContent = Math.min(step + 1, TOTAL) + ' / ' + TOTAL;
     document.getElementById('bar').style.display = step >= TOTAL ? 'none' : '';
     document.getElementById('btnPrev').style.display = step === 0 ? 'none' : '';
-    document.getElementById('btnNext').textContent = step === TOTAL - 1 ? '提交报名' : '下一步';
+    document.getElementById('btnNext').textContent = step === TOTAL - 1 ? '提交报名' : '继续';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function hint(id, msg, good) {
-    var el = document.getElementById(id);
-    if (!el) return;
+    var el = document.getElementById(id); if (!el) return;
     el.textContent = msg || '';
     el.className = 'hint' + (good ? ' ok' : '');
   }
 
+  /* ----- 身份核验 ----- */
   function drawClsPick(options) {
     var box = document.getElementById('clsPick');
     box.className = 'notice on';
-    box.innerHTML = '<p>有 ' + options.length + ' 个同名的同学，选一下你的班级：</p>';
+    box.innerHTML = '';
+    var p = document.createElement('div');
+    p.className = 'qh';
+    p.style.margin = '0 0 4px';
+    p.textContent = '有 ' + options.length + ' 个同名的同学，选一下你的班级';
+    box.appendChild(p);
     var wrap = document.createElement('div');
-    wrap.style.marginTop = '6px';
+    wrap.className = 'chips';
+    wrap.style.marginTop = '8px';
     options.forEach(function (c) {
-      var l = document.createElement('label');
-      l.className = 'opt';
-      var i = document.createElement('input');
-      i.type = 'radio'; i.name = 'pickcls'; i.value = c;
-      i.onchange = function () { document.getElementById('f-cls').value = c; };
-      var s = document.createElement('span'); s.textContent = c;
-      l.appendChild(i); l.appendChild(s); wrap.appendChild(l);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = c;
+      b.onclick = function () {
+        var all = wrap.querySelectorAll('.chip');
+        for (var i = 0; i < all.length; i++) all[i].setAttribute('data-on', '0');
+        b.setAttribute('data-on', '1');
+        document.getElementById('f-cls').value = c;
+      };
+      wrap.appendChild(b);
     });
     box.appendChild(wrap);
   }
 
-  function hideNotices() {
-    document.getElementById('clsPick').className = 'notice';
-    document.getElementById('noticeOut').className = 'notice';
-  }
-
   function doVerify() {
     var name = document.getElementById('f-name').value.trim();
-    var picked = document.querySelector('input[name=pickcls]:checked');
-    var cls = picked ? picked.value : document.getElementById('f-cls').value.trim();
+    var picked = document.querySelector('#clsPick .chip[data-on="1"]');
+    var cls = (picked ? picked.textContent : document.getElementById('f-cls').value).trim();
     if (!name) { hint('h0', '先填姓名'); return Promise.resolve(false); }
-    if (!cls) { hint('h0', '把班级也填一下，比如 12班'); return Promise.resolve(false); }
+    if (!cls) { hint('h0', '班级也填一下，比如 12班'); return Promise.resolve(false); }
     hint('h0', '正在核对…', true);
     return api('api/verify', { name: name, cls: cls }).then(function (r) {
       if (r.code === 'NEED_CLASS') {
@@ -572,73 +518,60 @@ section[data-page]{animation:in .22s ease}
         return false;
       }
       if (r.code === 'NOT_FOUND') {
-        var box = document.getElementById('noticeOut');
-        box.className = 'notice on';
+        // 名单里没有：不提示、不拦人，只在后台留标记
+        S.verified = true; S.notInList = true;
+        S.name = name; S.clsInput = cls; S.cls = cls;
+        S.clsMatch = null; S.dup = false;
         document.getElementById('clsPick').className = 'notice';
-        S.name = name; S.clsInput = cls; S.notInList = true; S.cls = '';
         hint('h0', '');
-        save();
-        return false;
+        save(); return true;
       }
       if (!r.ok) {
-        hideNotices();
-        hint('h0', r.msg || '核对没通过', r.code === 'DONE');
+        document.getElementById('clsPick').className = 'notice';
+        hint('h0', r.msg || '再检查一下姓名和班级', r.code === 'DONE');
         return false;
       }
       S.verified = true; S.notInList = false;
       S.name = r.name; S.cls = r.cls; S.clsInput = cls;
       S.clsMatch = r.clsMatch; S.dup = !!r.dup;
-      hideNotices();
+      document.getElementById('clsPick').className = 'notice';
       document.getElementById('f-name').value = r.name;
-      hint('h0', S.dup ? '核对通过：' + r.name + ' ' + r.cls : '', true);
-      save();
-      return true;
+      hint('h0', '');
+      save(); return true;
     }).catch(function () { hint('h0', '网络不太好，再点一次'); return false; });
   }
 
+  /* ----- 校验 ----- */
   function validate(step) {
     if (step === 0) {
       if (S.verified) return Promise.resolve(true);
-      // 名单外已提示过、姓名已填：直接放行，标记交后台
-      if (S.notInList && S.name) {
-        S.verified = true;
-        if (!S.cls) S.cls = S.clsInput;
-        hideNotices(); save();
-        return Promise.resolve(true);
-      }
       return doVerify();
     }
     if (step === 1) {
       if (!S.position) { hint('h1', '选一个想报的职位'); return Promise.resolve(false); }
-      hint('h1', '', true); return Promise.resolve(true);
+      if (!S.experience) { hint('h3', '经验选一下，纯新手也行'); return Promise.resolve(false); }
+      hint('h1', ''); hint('h3', ''); return Promise.resolve(true);
     }
     if (step === 2) {
       if (!S.types.length) { hint('h2', '至少选一项，没设备就选「暂时没有」'); return Promise.resolve(false); }
-      hint('h2', '', true); return Promise.resolve(true);
+      hint('h2', ''); return Promise.resolve(true);
     }
     if (step === 3) {
-      if (!S.experience) { hint('h3', '选一下你的经验'); return Promise.resolve(false); }
-      hint('h3', '', true); return Promise.resolve(true);
-    }
-    if (step === 4) {
-      if (!S.hours) { hint('h4', '每周能投入多少时间'); return Promise.resolve(false); }
+      if (!S.hours) { hint('h4', '每周能投入多久'); return Promise.resolve(false); }
       if (!S.weekend) { hint('h4', '周末外拍那题也选一下'); return Promise.resolve(false); }
       if (!S.contact) { hint('h4', '留个联系方式，面试要用'); return Promise.resolve(false); }
-      hint('h4', '', true); return Promise.resolve(true);
-    }
-    if (step === 5) {
-      if (!S.noViolation) { hint('h5', '最后那行要勾上才能提交'); return Promise.resolve(false); }
-      hint('h5', '', true); return Promise.resolve(true);
+      if (!S.noViolation) { hint('h5', '最后那个勾要打上'); return Promise.resolve(false); }
+      hint('h4', ''); hint('h5', ''); return Promise.resolve(true);
     }
     return Promise.resolve(true);
   }
 
+  /* ----- 提交 ----- */
   function submit() {
     var btn = document.getElementById('btnNext');
     btn.disabled = true; btn.textContent = '提交中…';
     api('api/submit', {
-      name: S.name, cls: S.cls || S.clsInput,
-      photo: photoData || '',
+      name: S.name, cls: S.cls || S.clsInput, photo: photoData || '',
       fields: {
         position: S.position, position2: S.position2,
         deviceTypes: S.types,
@@ -651,16 +584,17 @@ section[data-page]{animation:in .22s ease}
       }
     }).then(function (r) {
       btn.disabled = false; btn.textContent = '提交报名';
-      if (!r.ok) { hint('h5', r.msg || '提交失败，稍后再试'); return; }
+      if (!r.ok) { hint('h5', r.msg || '提交失败，再点一次'); return; }
       clearDraft();
       document.getElementById('doneWho').textContent = r.name + '　' + r.cls;
-      show(6);
+      show(4);
     }).catch(function () {
       btn.disabled = false; btn.textContent = '提交报名';
       hint('h5', '网络不太好，再点一次');
     });
   }
 
+  /* ----- 图片压缩 ----- */
   function compress(file, cb) {
     var img = new Image(), fr = new FileReader();
     fr.onload = function () {
@@ -680,37 +614,28 @@ section[data-page]{animation:in .22s ease}
     fr.readAsDataURL(file);
   }
 
+  /* ----- 绑定 ----- */
   function bind() {
     var nm = document.getElementById('f-name');
     nm.value = S.name || '';
     nm.oninput = function () {
-      S.name = this.value.trim();
-      S.verified = false; S.notInList = false;
-      save(); hideNotices();
+      S.name = this.value.trim(); S.verified = false; S.notInList = false;
+      document.getElementById('clsPick').className = 'notice';
+      save();
     };
     var cl = document.getElementById('f-cls');
     cl.value = S.clsInput || '';
-    cl.oninput = function () {
-      S.clsInput = this.value.trim();
-      save();
-    };
+    cl.oninput = function () { S.clsInput = this.value.trim(); save(); };
 
-    radios(document.getElementById('posList'), POSITIONS, 'position');
-    var p2 = document.getElementById('f-pos2');
-    p2.innerHTML = '<option value="">不填</option>';
-    POSITIONS.forEach(function (v) {
-      var o = document.createElement('option'); o.value = v; o.textContent = v; p2.appendChild(o);
-    });
-    p2.value = S.position2 || '';
-    p2.onchange = function () { S.position2 = this.value; save(); };
-
-    checks(document.getElementById('typeList'), TYPES, 'types', '暂时没有');
-    checks(document.getElementById('gearList'), GEAR, 'gear');
-    radios(document.getElementById('expList'), EXP, 'experience');
-    checks(document.getElementById('skillList'), SKILL, 'skill');
-    radios(document.getElementById('hoursList'), HOURS, 'hours');
-    radios(document.getElementById('weekendList'), WEEKEND, 'weekend');
-    checks(document.getElementById('slotList'), SLOT, 'slot');
+    chipList(document.getElementById('posList'), POSITIONS, 'position');
+    chipList(document.getElementById('pos2List'), pos2Pool(), 'position2');
+    chipList(document.getElementById('expList'), EXP, 'experience');
+    chipList(document.getElementById('skillList'), SKILL, 'skill', true);
+    chipList(document.getElementById('typeList'), TYPES, 'types', true, '暂时没有');
+    chipList(document.getElementById('gearList'), GEAR, 'gear', true);
+    chipList(document.getElementById('hoursList'), HOURS, 'hours');
+    chipList(document.getElementById('weekendList'), WEEKEND, 'weekend');
+    chipList(document.getElementById('slotList'), SLOT, 'slot', true);
 
     var ct = document.getElementById('f-contact');
     ct.value = S.contact || '';
@@ -733,7 +658,7 @@ section[data-page]{animation:in .22s ease}
 
     document.getElementById('f-photo').onchange = function () {
       var f = this.files && this.files[0]; if (!f) return;
-      document.getElementById('uploadText').textContent = '压缩中…';
+      document.getElementById('uploadText').textContent = '处理中…';
       compress(f, function (d) {
         photoData = d;
         var p = document.getElementById('photoPrev');
@@ -741,20 +666,21 @@ section[data-page]{animation:in .22s ease}
         document.getElementById('uploadText').textContent = '换一张';
       });
     };
-
-    document.getElementById('btnContinue').onclick = function () {
-      S.verified = true; S.notInList = true;
-      if (!S.cls) S.cls = S.clsInput;
-      save();
-      document.getElementById('noticeOut').className = 'notice';
-      hint('h0', '', true);
-      show(1);
-    };
   }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    var t = e.target;
+    if (!t || (t.tagName !== 'INPUT' && t.tagName !== 'TEXTAREA')) return;
+    if (t.type === 'file' || t.type === 'checkbox' || t.type === 'radio') return;
+    e.preventDefault();
+    document.getElementById('btnNext').click();
+  });
 
   document.getElementById('btnPrev').onclick = function () {
     if (S.step > 0) show(S.step - 1);
   };
+
   document.getElementById('btnNext').onclick = function () {
     validate(S.step).then(function (ok) {
       if (!ok) return;
@@ -766,10 +692,7 @@ section[data-page]{animation:in .22s ease}
   function boot() {
     var resumed = load();
     bind();
-    if (S.types.length) {
-      document.getElementById('devArea').style.display = S.types.indexOf('暂时没有') >= 0 ? 'none' : '';
-    }
-    drawChips();
+    drawPicked();
     buildBrands();
 
     api('api/devices').then(function (d) {
@@ -779,14 +702,14 @@ section[data-page]{animation:in .22s ease}
     api('api/config').then(function (c) {
       if (!c || !c.ok) return;
       if (c.schoolName) document.getElementById('clubLine').textContent = c.schoolName + ' · ' + c.clubName;
-      if (c.deadlineText) document.getElementById('deadline').textContent = c.deadlineText;
+      if (c.deadlineText) document.getElementById('leadLine').textContent =
+        '本次只收东校区的同学，' + c.deadlineText + '，大概两分钟填完。';
       if (c.closed) {
         var secs = document.querySelectorAll('section[data-page]');
         for (var i = 0; i < secs.length; i++) secs[i].hidden = true;
         document.getElementById('bar').style.display = 'none';
         var b = document.getElementById('resumeBar');
-        b.style.display = '';
-        b.textContent = '报名已经截止了。';
+        b.style.display = ''; b.textContent = '报名已经截止了。';
         return;
       }
       if (resumed && S.step > 0 && S.step < TOTAL) {
