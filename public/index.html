@@ -48,7 +48,8 @@ input::placeholder,textarea::placeholder{color:#b7b7bf}
 .chip[data-on="1"]{background:var(--bluebg);border-color:var(--blue);color:#1d4ed8;font-weight:600}
 .chip:active{transform:scale(.97)}
 
-.hint{font-size:13px;color:var(--red);margin:10px 4px 0;min-height:17px}
+.hint{font-size:13px;color:var(--red);margin:8px 2px 0;min-height:0}
+.hint:empty{display:none}
 .hint.ok{color:#12a150}
 
 .notice{display:none}
@@ -108,7 +109,7 @@ section[data-page]{animation:in .2s ease}
   <div class="head">
     <div class="club" id="clubLine">莒县一中 · 先锋摄影社</div>
     <h1>2026 招新报名</h1>
-    <div class="lead" id="leadLine">本次只收东校区的同学，大概两分钟填完。</div>
+    <div class="lead" id="leadLine">仅限东校区 2026 级学生填写。</div>
   </div>
 
   <div class="steps">
@@ -122,15 +123,15 @@ section[data-page]{animation:in .2s ease}
   <section data-page="0">
     <div class="card">
       <div class="q">
-        <div class="ql"><span>你是谁</span></div>
-        <p class="qh">写学籍上的名字，方便面试找到人。</p>
+        <div class="ql"><span>基本信息</span></div>
+        <p class="qh">请填写学籍姓名，用于面试核对。</p>
         <div class="inp">
           <label>姓名</label>
-          <input type="text" id="f-name" maxlength="12" placeholder="例如 张小明">
+          <input type="text" id="f-name" maxlength="12" placeholder="请填写姓名">
         </div>
         <div class="inp">
           <label>班级</label>
-          <input type="text" id="f-cls" maxlength="8" placeholder="例如 12班">
+          <input type="text" id="f-cls" maxlength="8" placeholder="请填写班级，如 12班">
         </div>
         <div id="clsPick" class="notice"></div>
         <div class="hint" id="h0"></div>
@@ -139,8 +140,8 @@ section[data-page]{animation:in .2s ease}
 
     <div class="card">
       <div class="q">
-        <div class="ql"><span>这次招什么</span></div>
-        <p class="qh">社长 1 名 · 副社长 · 摄影部部长 · 策划部部长 · 成员若干。所有人填完都要面一次，没器材也能报，社团的可以借着用。</p>
+        <div class="ql"><span>招新岗位</span></div>
+        <p class="qh">社长 1 名、副社长、摄影部部长、策划部部长及成员若干。所有报名者均需参加面试；无设备不影响报名，可使用社团器材。</p>
       </div>
     </div>
   </section>
@@ -149,12 +150,12 @@ section[data-page]{animation:in .2s ease}
   <section data-page="1" hidden>
     <div class="card">
       <div class="q">
-        <div class="ql"><span>第一志愿</span><em>必选</em></div>
-        <p class="qh">只能选一个。</p>
+        <div class="ql"><span>第一志愿</span><em>必填</em></div>
+        <p class="qh">仅可选择一项。</p>
         <div class="chips" id="posList"></div>
       </div>
       <div class="q">
-        <div class="ql"><span>第二志愿</span><em style="color:#a6a6ae">可不选</em></div>
+        <div class="ql"><span>第二志愿</span><em style="color:#a6a6ae">选填</em></div>
         <div class="chips" id="pos2List"></div>
       </div>
       <div class="hint" id="h1"></div>
@@ -162,11 +163,11 @@ section[data-page]{animation:in .2s ease}
 
     <div class="card">
       <div class="q">
-        <div class="ql"><span>摄影经验</span><em>必选</em></div>
+        <div class="ql"><span>摄影经验</span><em>必填</em></div>
         <div class="chips" id="expList"></div>
       </div>
       <div class="q">
-        <div class="ql"><span>会不会后期</span><em style="color:#a6a6ae">可多选</em></div>
+        <div class="ql"><span>后期能力</span><em style="color:#a6a6ae">可多选</em></div>
         <div class="chips" id="skillList"></div>
       </div>
       <div class="hint" id="h3"></div>
@@ -177,8 +178,8 @@ section[data-page]{animation:in .2s ease}
   <section data-page="2" hidden>
     <div class="card">
       <div class="q">
-        <div class="ql"><span>手上有什么设备</span><em>必选</em></div>
-        <p class="qh">能用的都选上，没有就选「暂时没有」。</p>
+        <div class="ql"><span>自有设备</span><em>必填</em></div>
+        <p class="qh">请选择本人可使用的设备；无设备请选择「暂无」。</p>
         <div class="chips" id="typeList"></div>
         <div class="hint" id="h2"></div>
       </div>
@@ -186,12 +187,12 @@ section[data-page]{animation:in .2s ease}
 
     <div class="card" id="devArea">
       <div class="q">
-        <div class="ql"><span>具体机型</span><em style="color:#a6a6ae">可不填</em></div>
-        <p class="qh">先选品牌，再挑型号，型号能直接搜。有几台加几台。</p>
+        <div class="ql"><span>设备型号</span><em style="color:#a6a6ae">选填</em></div>
+        <p class="qh">请选择品牌与型号，支持关键词搜索，可添加多台。</p>
         <div class="picked" id="devChips"></div>
         <div class="devbox">
           <select id="brandSel"></select>
-          <input type="text" id="modelSearch" placeholder="搜型号，如 R50 / A7M4 / Ace Pro">
+          <input type="text" id="modelSearch" placeholder="搜索型号，如 R50 / A7M4 / Ace Pro">
           <div class="mlist" id="modelList"></div>
           <div id="customBox" style="display:none">
             <input type="text" id="customModel" placeholder="直接写品牌和型号，如 富士 X-T30 II">
@@ -202,8 +203,8 @@ section[data-page]{animation:in .2s ease}
 
     <div class="card">
       <div class="q">
-        <div class="ql"><span>手上还有什么</span><em style="color:#a6a6ae">可多选</em></div>
-        <p class="qh">镜头、架子、灯之类的，没有就跳过。</p>
+        <div class="ql"><span>其他器材</span><em style="color:#a6a6ae">可多选</em></div>
+        <p class="qh">如镜头、三脚架、补光灯等，可选多项。</p>
         <div class="chips" id="gearList"></div>
       </div>
     </div>
@@ -213,21 +214,21 @@ section[data-page]{animation:in .2s ease}
   <section data-page="3" hidden>
     <div class="card">
       <div class="q">
-        <div class="ql"><span>每周能投入多久</span><em>必选</em></div>
+        <div class="ql"><span>每周可用时间</span><em>必填</em></div>
         <div class="chips" id="hoursList"></div>
       </div>
       <div class="q">
-        <div class="ql"><span>周末外拍</span><em>必选</em></div>
+        <div class="ql"><span>周末外拍参与</span><em>必填</em></div>
         <div class="chips" id="weekendList"></div>
       </div>
       <div class="q">
-        <div class="ql"><span>什么时候能来面试</span><em style="color:#a6a6ae">可多选</em></div>
+        <div class="ql"><span>可参加面试时段</span><em style="color:#a6a6ae">可多选</em></div>
         <div class="chips" id="slotList"></div>
       </div>
       <div class="q">
         <div class="inp">
-          <label>联系方式 · 手机号或 QQ</label>
-          <input type="tel" id="f-contact" maxlength="24" placeholder="面试通知会发到这里">
+          <label>联系方式（手机号或 QQ）</label>
+          <input type="tel" id="f-contact" maxlength="24" placeholder="用于通知面试，请填写常用号码">
         </div>
       </div>
       <div class="hint" id="h4"></div>
@@ -235,22 +236,22 @@ section[data-page]{animation:in .2s ease}
 
     <div class="card">
       <div class="q">
-        <div class="ql"><span>带一张你拍的照片</span><em style="color:#a6a6ae">可不传</em></div>
-        <p class="qh">手机拍的也行，不传不影响报名。</p>
+        <div class="ql"><span>作品</span><em style="color:#a6a6ae">选填</em></div>
+        <p class="qh">上传一张本人拍摄的照片，手机拍摄亦可，非必填。</p>
         <label class="upload" id="uploadBox">
-          <span id="uploadText">选择照片</span>
+          <span id="uploadText">选择文件</span>
           <input type="file" accept="image/*" id="f-photo" hidden>
         </label>
         <img id="photoPrev" class="preview" hidden alt="作品预览">
       </div>
       <div class="q">
-        <div class="ql"><span>想说点什么</span><em style="color:#a6a6ae">可不填</em></div>
-        <textarea id="f-why" maxlength="300" placeholder="想拍什么、想学什么，一两句就行"></textarea>
+        <div class="ql"><span>备注</span><em style="color:#a6a6ae">选填</em></div>
+        <textarea id="f-why" maxlength="300" placeholder="可简述摄影经历或报名意向"></textarea>
       </div>
       <div class="q">
         <label class="check">
           <input type="checkbox" id="f-noviolation">
-          <span>在校期间没有违纪记录，上面填的都是真的</span>
+          <span>本人无违纪记录，所填信息真实有效</span>
         </label>
       </div>
       <div class="hint" id="h5"></div>
@@ -261,19 +262,19 @@ section[data-page]{animation:in .2s ease}
   <section data-page="4" hidden>
     <div class="card finish">
       <div class="ic">✓</div>
-      <h2>报名提交成功</h2>
+      <h2>提交成功</h2>
       <div class="who" id="doneWho"></div>
-      <div class="sub">面试时间会在班里通知你。<br>填错了找社长改，别重复提交。</div>
+      <div class="sub">面试安排将另行通知。<br>如需修改请联系社长，请勿重复提交。</div>
     </div>
   </section>
 
-  <div class="foot">莒县一中先锋摄影社 · 成立于 2009 年<br>填写会自动保存，中途退出能接着填</div>
+  <div class="foot">莒县一中先锋摄影社 · 成立于 2009 年<br>填写内容自动保存，可中途退出后继续</div>
 </div>
 
 <div class="bar" id="bar">
   <div class="inner">
     <button class="back" id="btnPrev">上一步</button>
-    <button class="next" id="btnNext">继续</button>
+    <button class="next" id="btnNext">下一步</button>
   </div>
 </div>
 
@@ -291,7 +292,7 @@ section[data-page]{animation:in .2s ease}
 
   var POSITIONS = ['社长', '副社长', '摄影部部长', '策划部部长', '普通成员'];
   var TYPES = ['微单', '单反', '卡片机', '运动相机', '无人机', '摄像机', '胶片机', '拍立得',
-    '手机', '稳定器', '其他', '暂时没有'];
+    '手机', '稳定器', '其他', '暂无'];
   var GEAR = ['套机镜头', '定焦镜头', '长焦 / 望远镜头', '广角镜头', '三脚架', '闪光灯', '补光灯',
     '麦克风', 'ND 滤镜', '电脑（能修图）'];
   var EXP = ['没拍过，纯新手', '手机随手拍过', '自己摸索过', '跟社团 / 课程学过', '接过活 / 拍过活动'];
@@ -364,8 +365,8 @@ section[data-page]{animation:in .2s ease}
     }
     if (key === 'position2') chipList(document.getElementById('pos2List'), pos2Pool(), 'position2');
     if (key === 'types') {
-      chipList(document.getElementById('typeList'), TYPES, 'types', true, '暂时没有');
-      document.getElementById('devArea').style.display = S.types.indexOf('暂时没有') >= 0 ? 'none' : '';
+      chipList(document.getElementById('typeList'), TYPES, 'types', true, '暂无');
+      document.getElementById('devArea').style.display = S.types.indexOf('暂无') >= 0 ? 'none' : '';
       buildBrands();
     }
     if (key === 'gear') chipList(document.getElementById('gearList'), GEAR, 'gear', true);
@@ -385,7 +386,7 @@ section[data-page]{animation:in .2s ease}
     if (!sel) return;
     var cur = sel.value;
     var avail = DEV.brands.filter(function (b) {
-      if (!S.types.length || S.types.indexOf('暂时没有') >= 0) return true;
+      if (!S.types.length || S.types.indexOf('暂无') >= 0) return true;
       return b.types.some(function (t) { return S.types.indexOf(normType(t)) >= 0; });
     });
     if (!avail.length) avail = DEV.brands;
@@ -405,16 +406,16 @@ section[data-page]{animation:in .2s ease}
     var list = document.getElementById('modelList');
     document.getElementById('customBox').style.display = brand === '__other' ? '' : 'none';
     list.innerHTML = '';
-    if (brand === '__other') { list.innerHTML = '<div class="tipx">在下面直接写品牌和型号</div>'; return; }
+    if (brand === '__other') { list.innerHTML = '<div class="tipx">请在下方填写品牌与型号</div>'; return; }
     var pool = DEV.models.filter(function (m) {
       if (brand && m.brand !== brand) return false;
-      if (!brand && S.types.length && S.types.indexOf('暂时没有') < 0 &&
+      if (!brand && S.types.length && S.types.indexOf('暂无') < 0 &&
         S.types.indexOf(normType(m.type)) < 0 && m.type !== '其他') return false;
       if (q && (m.brand + ' ' + m.model).toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
-    if (!brand && !q) { list.innerHTML = '<div class="tipx">先选品牌，或直接搜型号</div>'; return; }
-    if (!pool.length) { list.innerHTML = '<div class="tipx">没找到，换个词或选「其他」</div>'; return; }
+    if (!brand && !q) { list.innerHTML = '<div class="tipx">请先选择品牌，或直接搜索型号</div>'; return; }
+    if (!pool.length) { list.innerHTML = '<div class="tipx">未找到，请更换关键词或选择「其他」</div>'; return; }
     pool.slice(0, 40).forEach(function (m) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -427,7 +428,7 @@ section[data-page]{animation:in .2s ease}
   function addDevice(brand, model) {
     var line = brand + ' ' + model;
     if (S.devices.some(function (d) { return d.brand + ' ' + d.model === line; })) {
-      hint('h2', '这台已经加过了'); return;
+      hint('h2', '该机型已添加'); return;
     }
     S.devices.push({ brand: brand, model: model });
     save(); drawPicked(); hint('h2', '', true);
@@ -441,7 +442,7 @@ section[data-page]{animation:in .2s ease}
       var e = document.createElement('span');
       e.className = 'chip';
       e.style.color = '#a6a6ae';
-      e.textContent = '还没加';
+      e.textContent = '暂未添加';
       box.appendChild(e); return;
     }
     S.devices.forEach(function (d, i) {
@@ -466,7 +467,7 @@ section[data-page]{animation:in .2s ease}
     document.getElementById('pnum').textContent = Math.min(step + 1, TOTAL) + ' / ' + TOTAL;
     document.getElementById('bar').style.display = step >= TOTAL ? 'none' : '';
     document.getElementById('btnPrev').style.display = step === 0 ? 'none' : '';
-    document.getElementById('btnNext').textContent = step === TOTAL - 1 ? '提交报名' : '继续';
+    document.getElementById('btnNext').textContent = step === TOTAL - 1 ? '提交报名' : '下一步';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -484,7 +485,7 @@ section[data-page]{animation:in .2s ease}
     var p = document.createElement('div');
     p.className = 'qh';
     p.style.margin = '0 0 4px';
-    p.textContent = '有 ' + options.length + ' 个同名的同学，选一下你的班级';
+    p.textContent = '有 ' + options.length + ' 名同名学生，请选择所在班级';
     box.appendChild(p);
     var wrap = document.createElement('div');
     wrap.className = 'chips';
@@ -507,14 +508,14 @@ section[data-page]{animation:in .2s ease}
     var name = document.getElementById('f-name').value.trim();
     var picked = document.querySelector('#clsPick .chip[data-on="1"]');
     var cls = (picked ? picked.textContent : document.getElementById('f-cls').value).trim();
-    if (!name) { hint('h0', '先填姓名'); return Promise.resolve(false); }
-    if (!cls) { hint('h0', '班级也填一下，比如 12班'); return Promise.resolve(false); }
-    hint('h0', '正在核对…', true);
+    if (!name) { hint('h0', '请填写姓名'); return Promise.resolve(false); }
+    if (!cls) { hint('h0', '请填写班级，如 12班'); return Promise.resolve(false); }
+    hint('h0', '校验中…', true);
     return api('api/verify', { name: name, cls: cls }).then(function (r) {
       if (r.code === 'NEED_CLASS') {
         drawClsPick(r.options || []);
         document.getElementById('f-cls').value = '';
-        hint('h0', '有同名同学，选一下班级');
+        hint('h0', '存在同名学生，请选择所在班级');
         return false;
       }
       if (r.code === 'NOT_FOUND') {
@@ -528,7 +529,7 @@ section[data-page]{animation:in .2s ease}
       }
       if (!r.ok) {
         document.getElementById('clsPick').className = 'notice';
-        hint('h0', r.msg || '再检查一下姓名和班级', r.code === 'DONE');
+        hint('h0', r.msg || '请检查姓名与班级', r.code === 'DONE');
         return false;
       }
       S.verified = true; S.notInList = false;
@@ -538,7 +539,7 @@ section[data-page]{animation:in .2s ease}
       document.getElementById('f-name').value = r.name;
       hint('h0', '');
       save(); return true;
-    }).catch(function () { hint('h0', '网络不太好，再点一次'); return false; });
+    }).catch(function () { hint('h0', '网络异常，请重试'); return false; });
   }
 
   /* ----- 校验 ----- */
@@ -548,19 +549,19 @@ section[data-page]{animation:in .2s ease}
       return doVerify();
     }
     if (step === 1) {
-      if (!S.position) { hint('h1', '选一个想报的职位'); return Promise.resolve(false); }
-      if (!S.experience) { hint('h3', '经验选一下，纯新手也行'); return Promise.resolve(false); }
+      if (!S.position) { hint('h1', '请选择第一志愿'); return Promise.resolve(false); }
+      if (!S.experience) { hint('h3', '请选择摄影经验'); return Promise.resolve(false); }
       hint('h1', ''); hint('h3', ''); return Promise.resolve(true);
     }
     if (step === 2) {
-      if (!S.types.length) { hint('h2', '至少选一项，没设备就选「暂时没有」'); return Promise.resolve(false); }
+      if (!S.types.length) { hint('h2', '请至少选择一项，无设备请选「暂无」'); return Promise.resolve(false); }
       hint('h2', ''); return Promise.resolve(true);
     }
     if (step === 3) {
-      if (!S.hours) { hint('h4', '每周能投入多久'); return Promise.resolve(false); }
-      if (!S.weekend) { hint('h4', '周末外拍那题也选一下'); return Promise.resolve(false); }
-      if (!S.contact) { hint('h4', '留个联系方式，面试要用'); return Promise.resolve(false); }
-      if (!S.noViolation) { hint('h5', '最后那个勾要打上'); return Promise.resolve(false); }
+      if (!S.hours) { hint('h4', '请选择每周可用时间'); return Promise.resolve(false); }
+      if (!S.weekend) { hint('h4', '请选择周末外拍参与情况'); return Promise.resolve(false); }
+      if (!S.contact) { hint('h4', '请填写联系方式'); return Promise.resolve(false); }
+      if (!S.noViolation) { hint('h5', '请确认无违纪承诺'); return Promise.resolve(false); }
       hint('h4', ''); hint('h5', ''); return Promise.resolve(true);
     }
     return Promise.resolve(true);
@@ -584,13 +585,13 @@ section[data-page]{animation:in .2s ease}
       }
     }).then(function (r) {
       btn.disabled = false; btn.textContent = '提交报名';
-      if (!r.ok) { hint('h5', r.msg || '提交失败，再点一次'); return; }
+      if (!r.ok) { hint('h5', r.msg || '提交失败，请重试'); return; }
       clearDraft();
       document.getElementById('doneWho').textContent = r.name + '　' + r.cls;
       show(4);
     }).catch(function () {
       btn.disabled = false; btn.textContent = '提交报名';
-      hint('h5', '网络不太好，再点一次');
+      hint('h5', '网络异常，请重试');
     });
   }
 
@@ -631,7 +632,7 @@ section[data-page]{animation:in .2s ease}
     chipList(document.getElementById('pos2List'), pos2Pool(), 'position2');
     chipList(document.getElementById('expList'), EXP, 'experience');
     chipList(document.getElementById('skillList'), SKILL, 'skill', true);
-    chipList(document.getElementById('typeList'), TYPES, 'types', true, '暂时没有');
+    chipList(document.getElementById('typeList'), TYPES, 'types', true, '暂无');
     chipList(document.getElementById('gearList'), GEAR, 'gear', true);
     chipList(document.getElementById('hoursList'), HOURS, 'hours');
     chipList(document.getElementById('weekendList'), WEEKEND, 'weekend');
@@ -703,7 +704,7 @@ section[data-page]{animation:in .2s ease}
       if (!c || !c.ok) return;
       if (c.schoolName) document.getElementById('clubLine').textContent = c.schoolName + ' · ' + c.clubName;
       if (c.deadlineText) document.getElementById('leadLine').textContent =
-        '本次只收东校区的同学，' + c.deadlineText + '，大概两分钟填完。';
+        '仅限东校区 2026 级学生，' + c.deadlineText + '。';
       if (c.closed) {
         var secs = document.querySelectorAll('section[data-page]');
         for (var i = 0; i < secs.length; i++) secs[i].hidden = true;
@@ -715,7 +716,7 @@ section[data-page]{animation:in .2s ease}
       if (resumed && S.step > 0 && S.step < TOTAL) {
         var rb = document.getElementById('resumeBar');
         rb.style.display = '';
-        rb.innerHTML = '接着上次填的继续。<a id="restart">重新填一份</a>';
+        rb.innerHTML = '继续填写上次内容。<a id="restart">重新填写</a>';
         document.getElementById('restart').onclick = function () { clearDraft(); location.reload(); };
         show(S.step);
       } else {
