@@ -462,7 +462,7 @@ const server = http.createServer(async (req, res) => {
         if (!checkToken(url.searchParams.get('token'))) {
           return send(res, 401, { ok: false, msg: '登录已过期' });
         }
-        const head = ['姓名', '班级', '名单内', '本人填写班级', '班级一致', '同名', '报名职位', '设备类型', '品牌', '型号', '配件', '摄影经验', '后期能力', '联系方式', '无违纪', '理由', '作品', '提交时间'];
+        const head = ['姓名', '班级', '名单内', '本人填写班级', '班级一致', '同名', '报名职位', '设备类型', '品牌', '型号', '配件', '联系方式', '无违纪', '理由', '作品', '提交时间'];
         const rows = [head.map(csvCell).join(',')];
         for (const r of readAllAnswers()) {
           rows.push([
@@ -470,7 +470,7 @@ const server = http.createServer(async (req, res) => {
             r.notInList ? '' : (r.clsMatch === false ? '不一致' : (r.clsMatch === null ? '未填' : '一致')),
             r.dup ? '是' : '',
             r.position, r.position2, r.deviceTypes, r.brands, r.models, r.gear,
-            r.experience, r.skill, r.hours, r.weekend, r.slot,
+            r.hours, r.weekend, r.slot,
             r.contact, r.noViolation ? '已确认' : '', r.why, r.photo, r.at,
           ].map(csvCell).join(','));
         }

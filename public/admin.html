@@ -86,7 +86,7 @@
           <tr>
             <th>#</th><th>姓名</th><th>班级</th><th>名单</th>
             <th>职位</th><th class="hide-sm">设备 / 机型</th>
-            <th class="hide-sm">经验 / 后期</th><th class="hide-sm">联系方式</th>
+            <th class="hide-sm">联系方式</th>
             <th class="hide-sm">时间</th><th>作品</th>
           </tr>
         </thead>
@@ -159,7 +159,7 @@
             + '<td>' + (r.notInList ? '<span class="tag" style="border-color:#ffa287;color:#ffa287">名单外</span>' : '<span style="color:var(--dim)">名单内</span>') + '</td>'
             + '<td>' + esc(r.position) + '</td>'
             + '<td class="hide-sm">' + esc(dev) + ((r.gear || []).length ? '<div style="font-size:11px;color:var(--dim)">' + esc((r.gear || []).join('、')) + '</div>' : '') + '</td>'
-            + '<td class="hide-sm">' + esc(r.experience || '') + ((r.skill || []).length ? '<div style="font-size:11px;color:var(--dim)">' + esc((r.skill || []).join('、')) + '</div>' : '') + '</td>'
+
             + '<td class="hide-sm">' + esc(r.contact || '') + '</td>'
             + '<td class="hide-sm" style="color:var(--dim);white-space:nowrap">' + fmt(r.at) + '</td>'
             + '<td>' + (r.photo ? '<a href="' + r.photo + '" target="_blank"><img class="thumb" src="' + r.photo + '"></a>' : '<span style="color:var(--dim)">—</span>') + '</td>'
