@@ -51,6 +51,9 @@ input::placeholder,textarea::placeholder{color:#b7b7bf}
 .chip[data-on="1"]{background:var(--bluebg);border-color:var(--blue);color:#1d4ed8;font-weight:600}
 .chip:active{transform:scale(.97)}
 
+.posdesc{display:none;margin-top:13px;padding:13px 15px;background:#f4f5f9;border-radius:14px;
+  font-size:13.5px;line-height:1.8;color:#5b5b64}
+.posdesc.on{display:block}
 .hint.note{color:#8b8b93}
 .hint{font-size:13px;color:var(--red);margin:8px 2px 0;min-height:0}
 .hint:empty{display:none}
@@ -160,7 +163,7 @@ section[data-page]{animation:in .2s ease}
         <div class="ql"><span>想报的岗位</span><em>必填</em></div>
         <p class="qh">社长 1 名、副社长、摄影部部长、策划部部长、成员若干。所有人都要面试。</p>
         <div class="chips" id="posList"></div>
-        <p class="qh" id="posDesc"></p>
+        <div class="posdesc" id="posDesc"></div>
       </div>
       <div class="hint" id="h1"></div>
     </div>
@@ -300,12 +303,13 @@ section[data-page]{animation:in .2s ease}
 
   var POSITIONS = ['社长', '副社长', '摄影部部长', '策划部部长', '普通成员'];
   var POSDESC = {
-    '社长': '统筹社团的事，安排活动，带得住人，自己的片子也得拿得出手。',
-    '副社长': '配合社长干活，社长忙的时候顶上去。',
-    '摄影部部长': '带大家一起拍校园活动，技术和耐心都要有。',
-    '策划部部长': '写方案、做海报、剪片子，会美术或后期更合适。',
-    '普通成员': '跟着拍活动，有兴趣就行，慢慢练。'
+    '社长': '专业知识要过硬，能组织协调各类活动，对社团管理认真负责。',
+    '副社长': '支持配合社长工作，为社团发展出力。',
+    '摄影部部长': '摄影水平要强，有团队合作精神，协助社长、副社长组织成员策划和参加校园活动。',
+    '策划部部长': '有美术、书法基础，或者熟练使用剪辑软件，擅长图片后期，能制作 PPT。',
+    '普通成员': '有一定摄影基础，对摄影有兴趣，积极参加社团活动。'
   };
+
   var TYPES = ['微单', '单反', '卡片机', '运动相机', '无人机', '摄像机', '胶片机', '拍立得',
     '手机', '稳定器', '其他'];
   var HAVE = ['有', '没有'];
@@ -396,7 +400,10 @@ section[data-page]{animation:in .2s ease}
     if (key === 'position') {
       chipList(document.getElementById('posList'), POSITIONS, 'position');
       var pd = document.getElementById('posDesc');
-      if (pd) pd.textContent = S.position ? POSDESC[S.position] || '' : '';
+      if (pd) {
+        pd.textContent = S.position ? POSDESC[S.position] || '' : '';
+        pd.className = 'posdesc' + (S.position ? ' on' : '');
+      }
     }
     if (key === 'haveDev') { chipList(document.getElementById('haveList'), HAVE, 'haveDev'); applyCond(); }
     if (key === 'types') {
