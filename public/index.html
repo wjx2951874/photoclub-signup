@@ -120,8 +120,8 @@ section[data-page]{animation:in .2s ease}
   </div>
 
   <div class="steps">
-    <b></b><b></b><b></b><b></b>
-    <span class="snum" id="pnum">1 / 4</span>
+    <b></b><b></b><b></b><b></b><b></b>
+    <span class="snum" id="pnum">1 / 5</span>
   </div>
 
   <div id="resumeBar" class="resume" style="display:none"></div>
@@ -149,6 +149,17 @@ section[data-page]{animation:in .2s ease}
 
     <div class="card">
       <div class="q">
+        <div class="ql"><span>先锋摄影社</span></div>
+        <p class="qh">2009 年 9 月成立，是学校里办得最久的社团之一。状元湖、育秀园这些地方，一届一届都拍过。</p>
+        <p class="qh" style="margin-top:8px">把爱好练成特长，是我们一直做的事。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 报名条件 -->
+  <section data-page="1" hidden>
+    <div class="card">
+      <div class="q">
         <div class="ql"><span>报名条件</span><em>逐条打勾</em></div>
         <p class="qh">三条都看完再勾，缺一条报不上。</p>
         <label class="check"><input type="checkbox" id="f-c1"><span>品学兼优，校内无任何违纪记录</span></label>
@@ -158,17 +169,10 @@ section[data-page]{animation:in .2s ease}
       </div>
     </div>
 
-    <div class="card">
-      <div class="q">
-        <div class="ql"><span>先锋摄影社</span></div>
-        <p class="qh">2009 年 9 月成立，是学校里办得最久的社团之一。状元湖、育秀园这些地方，一届一届都拍过。</p>
-        <p class="qh" style="margin-top:8px">把爱好练成特长，是我们一直做的事。</p>
-      </div>
-    </div>
   </section>
 
-  <!-- 2 志愿 -->
-  <section data-page="1" hidden>
+  <!-- 3 志愿 -->
+  <section data-page="2" hidden>
     <div class="card">
       <div class="q">
         <div class="ql"><span>想报的岗位</span><em>必填</em></div>
@@ -180,8 +184,8 @@ section[data-page]{animation:in .2s ease}
     </div>
   </section>
 
-  <!-- 3 设备 -->
-  <section data-page="2" hidden>
+  <!-- 4 设备 -->
+  <section data-page="3" hidden>
     <div class="card">
       <div class="q">
         <div class="ql"><span>自己有拍摄设备吗</span><em>必填</em></div>
@@ -223,8 +227,8 @@ section[data-page]{animation:in .2s ease}
     </div>
   </section>
 
-  <!-- 4 联系方式 -->
-  <section data-page="3" hidden>
+  <!-- 5 简历与联系方式 -->
+  <section data-page="4" hidden>
     <div class="card">
       <div class="q">
         <div class="ql"><span>个人简历</span><em>必填</em></div>
@@ -248,7 +252,7 @@ section[data-page]{animation:in .2s ease}
   </section>
 
   <!-- 完成 -->
-  <section data-page="4" hidden>
+  <section data-page="5" hidden>
     <div class="card finish">
       <div class="ic">✓</div>
       <h2>提交成功</h2>
@@ -271,7 +275,7 @@ section[data-page]{animation:in .2s ease}
 (function () {
   var KEY = 'photoclub-draft-v3';
   var MAXKB = 800;
-  var TOTAL = 4;
+  var TOTAL = 5;
 
   function api(p, body) {
     return fetch(p, body ? {
@@ -564,21 +568,23 @@ section[data-page]{animation:in .2s ease}
   /* ----- 校验 ----- */
   function validate(step) {
     if (step === 0) {
-      if (!S.c1 || !S.c2 || !S.c3) { hint('h5', '上面三条都要打勾'); return Promise.resolve(false); }
-      hint('h5', '');
       if (S.verified) return Promise.resolve(true);
       return doVerify();
     }
     if (step === 1) {
+      if (!S.c1 || !S.c2 || !S.c3) { hint('h5', '三条都要打勾'); return Promise.resolve(false); }
+      hint('h5', ''); return Promise.resolve(true);
+    }
+    if (step === 2) {
       if (!S.position) { hint('h1', '选一个想报的岗位'); return Promise.resolve(false); }
       hint('h1', ''); return Promise.resolve(true);
     }
-    if (step === 2) {
+    if (step === 3) {
       if (!S.haveDev) { hint('h2', '有就选有，没有就选没有'); return Promise.resolve(false); }
       if (S.haveDev === '有' && !S.types.length) { hint('h2', '设备类型选一下，或者上面改成「没有」'); return Promise.resolve(false); }
       hint('h2', ''); return Promise.resolve(true);
     }
-    if (step === 3) {
+    if (step === 4) {
       if (!String(S.why || '').trim()) { hint('h6', '简历这栏写两句，别空着'); return Promise.resolve(false); }
       if (String(S.why).replace(/\s/g, '').length < 10) { hint('h6', '再多写几句，太短了看不出你的情况'); return Promise.resolve(false); }
       if (!S.contact) { hint('h4', '留个联系方式，面试要用'); return Promise.resolve(false); }
@@ -606,7 +612,7 @@ section[data-page]{animation:in .2s ease}
       btn.disabled = false; btn.textContent = '提交报名';
       if (!r.ok) { hint('h5', r.msg || '提交失败，请重试'); return; }
       document.getElementById('doneWho').textContent = r.name + '　' + r.cls;
-      show(4); clearDraft();
+      show(5); clearDraft();
     }).catch(function () {
       btn.disabled = false; btn.textContent = '提交报名';
       hint('h5', '网络异常，请重试');
