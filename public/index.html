@@ -6,101 +6,133 @@
 <title>莒县一中先锋摄影社 · 2026 招新报名</title>
 <style>
 :root{
-  --sand:#ece9e2; --card:#ffffff; --ink:#141414; --muted:#7d7970;
-  --line:#f0ece3; --fill:#f6f4ef; --accent:#a8402c; --ok:#3d7a52;
+  --bg:#f2f2f7; --card:#ffffff; --ink:#0b0b0c; --sub:#8a8a8e;
+  --line:#e9e9ee; --blue:#0a84ff; --red:#ff3b30; --green:#34c759;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--sand);color:var(--ink);
-  font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
-.wrap{max-width:560px;margin:0 auto;padding:22px 16px 130px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:600px;margin:0 auto;padding:0 0 118px}
 
-.head{padding:6px 4px 0}
-.club{font-size:13px;color:var(--muted);letter-spacing:.4px}
-h1{font-size:30px;line-height:1.25;font-weight:700;letter-spacing:-.5px;margin:6px 0 0}
-.headline{display:flex;align-items:baseline;gap:8px;margin-top:8px;font-size:13px;color:var(--muted)}
-.headline b{font-weight:500;color:var(--ink)}
+/* 顶部大标题 */
+.head{padding:26px 20px 0}
+.club{font-size:13px;color:var(--sub);letter-spacing:.2px}
+h1{font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.8px;margin:4px 0 0}
+.headline{display:flex;align-items:baseline;gap:7px;margin-top:7px;font-size:13px;color:var(--sub)}
+.headline b{font-weight:500;color:#3c3c43}
 
-.progress{display:flex;align-items:center;gap:10px;margin:20px 4px 16px}
+.progress{display:flex;align-items:center;gap:12px;padding:18px 20px 0}
 .bars{display:flex;gap:4px;flex:1}
-.bars i{flex:1;height:4px;border-radius:2px;background:#dbd6ca;transition:background .25s}
+.bars i{flex:1;height:3px;border-radius:2px;background:#dcdce2;transition:background .3s}
 .bars i.on,.bars i.done{background:var(--ink)}
-.pnum{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pnum{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
 
-.card{background:var(--card);border-radius:18px;padding:22px 20px;margin-bottom:14px;
-  box-shadow:0 1px 2px rgba(20,20,20,.04)}
-.card h2{font-size:16.5px;font-weight:600;margin:0}
-.card .sub{font-size:12.5px;color:var(--muted);line-height:1.65;margin:6px 0 0}
+/* 卡片 */
+.card{background:var(--card);border-radius:18px;margin:16px 16px 0;overflow:hidden;
+  box-shadow:0 1px 2px rgba(0,0,0,.035)}
+.card h2{font-size:17px;font-weight:600;letter-spacing:-.2px;margin:0;padding:16px 16px 0}
+.card .sub{font-size:13px;color:var(--sub);line-height:1.5;margin:5px 0 0;padding:0 16px 12px}
+.card h2+.field{margin-top:2px}
 
-.field{margin-top:20px}
-.flabel{font-size:12.5px;color:var(--muted);margin-bottom:8px;display:flex;gap:6px;align-items:baseline}
-.flabel .req{color:var(--accent)}
-.flabel .tag{color:#b4afa4;font-size:12px}
-
+/* 输入行 */
+.field{margin:0;padding:10px 0 9px;border-top:.5px solid var(--line)}
+.field.plain{padding:0}
+.two .field:first-child,.field:first-of-type{border-top:0}
+.card .sub+.field{border-top:0}
+.flabel{font-size:13px;color:var(--sub);display:flex;gap:6px;align-items:baseline;
+  padding:0 16px;margin:0 0 1px}
+.field.plain .flabel{padding:11px 16px 0}
+.flabel .req{color:var(--red)}
+.flabel .tag{color:#b6b6bb;font-size:12px}
 input[type=text],input[type=tel],textarea{
-  width:100%;border:1px solid transparent;border-radius:12px;background:var(--fill);
-  font:inherit;font-size:16px;padding:13px 14px;color:var(--ink);outline:none;
-  -webkit-appearance:none;transition:background .15s,border-color .15s}
-input[type=text]:focus,input[type=tel]:focus,textarea:focus{background:#fff;border-color:#cfc9bc}
-textarea{resize:vertical;min-height:84px;line-height:1.65}
-input::placeholder,textarea::placeholder{color:#b8b3a8}
+  display:block;width:calc(100% - 32px);margin:0 16px;border:0;border-radius:0;background:none;
+  font:inherit;font-size:17px;line-height:1.35;padding:3px 0 0;color:var(--ink);outline:none;
+  -webkit-appearance:none;letter-spacing:-.2px}
+textarea{resize:none;min-height:60px;line-height:1.5;padding-bottom:4px}
+input::placeholder,textarea::placeholder{color:#c2c2c7}
 
-.opt{display:flex;align-items:center;gap:12px;padding:12px 2px;font-size:15px;cursor:pointer;
-  border-bottom:1px solid var(--line)}
+/* 选项行 */
+.opt{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 16px;font-size:17px;
+  cursor:pointer;border-bottom:.5px solid var(--line);letter-spacing:-.2px}
 .opt:last-child{border-bottom:0}
-.opt input{width:19px;height:19px;margin:0;flex:0 0 auto;accent-color:#141414}
-.two{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
-.two .opt{padding:11px 2px}
+.opt input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.opt span{flex:1}
+.opt::after{content:"✓";font-size:16px;font-weight:600;color:transparent;transition:color .15s}
+.opt[data-on="1"]::after{color:var(--blue)}
+.opt[data-on="1"]{color:var(--ink);font-weight:500}
+.facts .field{border-top:0;padding:6px 0 8px}
+.fv{font-size:15px;line-height:1.65;padding:0 16px;color:#1c1c1e}
+.two{display:grid;grid-template-columns:1fr 1fr;column-gap:0}
+.two .opt{padding:0 16px;font-size:16px;min-height:48px}
+.two .opt:nth-child(odd){border-right:.5px solid var(--line)}
+.one{grid-template-columns:1fr}
+.one .opt:nth-child(odd){border-right:0}
 
-.hint{font-size:13px;color:var(--accent);margin:10px 0 0;min-height:17px}
-.hint.ok{color:var(--ok)}
+/* 提示 */
+.hint{font-size:13px;color:var(--red);margin:8px 20px 0;min-height:16px}
+.hint.ok{color:var(--green)}
 
-.notice{display:none;margin-top:16px;padding:16px;background:#fbf2e3;border-radius:14px}
+/* 提醒卡 */
+.notice{display:none;background:var(--card);border-radius:18px;margin:12px 16px 0;overflow:hidden}
 .notice.on{display:block}
-.notice p{margin:0;font-size:13.5px;line-height:1.7;color:#5e5344}
-.notice p b{font-weight:600;color:#3c342a}
-.notice button{margin-top:12px;border:0;background:#141414;color:#fff;font:inherit;font-size:14px;
-  padding:10px 18px;border-radius:10px;cursor:pointer}
+.notice p{margin:0;padding:16px;font-size:14px;line-height:1.55;color:#3c3c43;
+  border-bottom:.5px solid var(--line)}
+.notice p b{font-weight:600;color:var(--ink)}
+.notice button{width:100%;border:0;background:none;font:inherit;font-size:17px;color:var(--blue);
+  padding:15px;cursor:pointer;letter-spacing:-.2px}
 
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;background:#f2efe7;
-  border-radius:999px;padding:7px 12px}
-.chip button{border:0;background:none;padding:0;color:#a8a29a;font-size:15px;line-height:1;cursor:pointer}
-.chip button:hover{color:var(--accent)}
-.empty{font-size:13px;color:#b4afa4;margin-top:10px}
-.devbox{margin-top:14px;padding:16px;background:var(--fill);border-radius:14px}
-.devbox .cap{font-size:12px;color:var(--muted);margin-bottom:10px}
-select{width:100%;font:inherit;font-size:15.5px;padding:12px 36px 12px 12px;border:1px solid #e3ded2;
-  border-radius:11px;background:#fff;color:var(--ink);outline:none;-webkit-appearance:none;
-  background-image:linear-gradient(45deg,transparent 50%,#8d887f 50%),linear-gradient(135deg,#8d887f 50%,transparent 50%);
-  background-position:calc(100% - 19px) 21px,calc(100% - 14px) 21px;
+/* 设备 */
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 0}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:14px;background:#eef0f5;
+  border-radius:999px;padding:6px 11px}
+.chip button{border:0;background:none;padding:0;color:#9a9aa0;font-size:15px;line-height:1;cursor:pointer}
+.empty{font-size:13px;color:#b6b6bb}
+.devbox{padding:12px 16px 16px;border-top:.5px solid var(--line);margin-top:12px}
+.devbox .cap{font-size:12px;color:var(--sub);margin-bottom:8px}
+select{width:calc(100% - 32px);margin:0 16px 12px;font:inherit;font-size:16px;padding:11px 34px 11px 12px;border:0;border-radius:12px;
+  background:#eef0f5;color:var(--ink);outline:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#8a8a8e 50%),linear-gradient(135deg,#8a8a8e 50%,transparent 50%);
+  background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;
   background-size:5px 5px;background-repeat:no-repeat}
-.mlist{max-height:200px;overflow:auto;margin-top:10px}
-.mlist button{display:block;width:100%;text-align:left;border:0;background:#fff;border-radius:10px;
-  font:inherit;font-size:15px;color:#222;padding:12px;margin-bottom:6px;cursor:pointer}
-.mlist button:hover{background:#ece9e0}
-.mlist .tipx{font-size:13px;color:#b4afa4;padding:6px 2px}
+.devbox input[type=text]{background:#eef0f5;border-radius:12px;padding:11px 12px;margin-top:8px;font-size:16px}
+.mlist{max-height:196px;overflow:auto;margin-top:10px;border-radius:12px;background:#f7f7fa}
+.mlist button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;
+  font-size:16px;color:var(--ink);padding:12px;border-bottom:.5px solid var(--line);cursor:pointer}
+.mlist button:last-child{border-bottom:0}
+.mlist button:active{background:#ececf1}
+.mlist .tipx{font-size:13px;color:#a8a8ad;padding:12px}
 
-.upload{display:block;border:1px dashed #d8d2c4;border-radius:14px;background:#faf8f3;
-  padding:22px;text-align:center;font-size:14px;color:var(--muted);cursor:pointer;margin-top:14px}
-.upload:hover{border-color:#a8a29a;color:var(--ink)}
-.preview{max-width:100%;max-height:220px;display:block;margin:12px auto 0;border-radius:12px}
+/* 上传 */
+.upload{display:flex;align-items:center;justify-content:center;margin:0;padding:18px;
+  font-size:17px;color:var(--blue);cursor:pointer}
+.preview{max-width:calc(100% - 32px);max-height:220px;display:block;margin:0 auto 16px;border-radius:12px}
 
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);
-  backdrop-filter:blur(12px);border-top:1px solid #e5e0d4}
-.bar .inner{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;
-  padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
-.bar button.back{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;padding:8px 0;cursor:pointer}
-.bar button.next{flex:1;border:0;border-radius:14px;background:#141414;color:#fff;font:inherit;
-  font-size:16px;font-weight:600;padding:15px;cursor:pointer}
-.bar button.next:disabled{opacity:.4}
+/* 底部 */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.82);
+  backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid rgba(0,0,0,.07)}
+.bar .inner{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:6px;
+  padding:9px 16px calc(9px + env(safe-area-inset-bottom))}
+.bar button.back{border:0;background:none;color:var(--blue);font:inherit;font-size:17px;
+  padding:12px 10px;cursor:pointer;letter-spacing:-.2px}
+.bar button.next{flex:1;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;
+  font-size:17px;font-weight:600;padding:15px;cursor:pointer;letter-spacing:-.2px;
+  transition:opacity .2s}
+.bar button.next:disabled{opacity:.35}
 
-.foot{font-size:12px;color:#a8a29a;text-align:center;line-height:1.9;margin-top:20px}
-.finish{padding:40px 20px}
-.finish .mark{font-size:22px;font-weight:700;letter-spacing:-.3px}
-.finish .who{font-size:15px;color:#4a463f;margin:12px 0 6px}
-.finish .sub{font-size:13px;color:var(--muted);line-height:1.8}
-.resume{font-size:13px;color:#5e5344;background:#fbf2e3;border-radius:12px;padding:12px 14px;margin-bottom:14px}
-.resume a{color:#141414;text-decoration:underline;cursor:pointer}
+.foot{font-size:12px;color:#a8a8ad;text-align:center;line-height:1.8;margin:26px 20px 0}
+.resume{font-size:13px;color:#3c3c43;background:var(--card);border-radius:14px;
+  margin:12px 16px 0;padding:13px 16px;line-height:1.5}
+.resume a{color:var(--blue);text-decoration:none;cursor:pointer}
+
+.finish{padding:34px 20px 30px;text-align:center}
+.finish .mark{font-size:19px;font-weight:600;letter-spacing:-.2px}
+.finish .mark::before{content:"✓";display:block;font-size:34px;color:var(--green);margin-bottom:6px}
+.finish .who{font-size:15px;color:#3c3c43;margin:10px 0 6px}
+.finish .sub{font-size:13px;color:var(--sub);line-height:1.7;padding:0}
+
+section[data-page]{animation:in .22s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -123,7 +155,7 @@ select{width:100%;font:inherit;font-size:15.5px;padding:12px 36px 12px 12px;bord
     <div class="card">
       <h2>先确认身份</h2>
       <p class="sub">本次报名只针对东校区，其他校区的同学请不要填写。</p>
-      <div class="two">
+      <div class="two one">
         <div class="field">
           <div class="flabel"><span>姓名</span><span class="req">必填</span></div>
           <input type="text" id="f-name" maxlength="12" placeholder="学籍上的写法">
@@ -142,19 +174,19 @@ select{width:100%;font:inherit;font-size:15.5px;padding:12px 36px 12px 12px;bord
       <div class="hint" id="h0"></div>
     </div>
 
-    <div class="card">
+    <div class="card facts">
       <h2>这次招什么</h2>
       <div class="field">
         <div class="flabel"><span>职位</span></div>
-        <div style="font-size:14.5px;line-height:1.9">社长 1 名 · 副社长 · 摄影部部长 · 策划部部长 · 成员若干</div>
+        <div class="fv">社长 1 名 · 副社长 · 摄影部部长 · 策划部部长 · 成员若干</div>
       </div>
       <div class="field">
         <div class="flabel"><span>流程</span></div>
-        <div style="font-size:14.5px;line-height:1.9">填表 → 面试 → 名单公布，所有报名的人都要面试</div>
+        <div class="fv">填表 → 面试 → 名单公布，所有报名的人都要面试</div>
       </div>
       <div class="field">
         <div class="flabel"><span>设备</span></div>
-        <div style="font-size:14.5px;line-height:1.9">没有相机也能报，社团器材可以借</div>
+        <div class="fv">没有相机也能报，社团器材可以借</div>
       </div>
     </div>
   </section>
@@ -164,7 +196,7 @@ select{width:100%;font:inherit;font-size:15.5px;padding:12px 36px 12px 12px;bord
     <div class="card">
       <h2>想报哪个职位</h2>
       <p class="sub">只能选一个。报社长、副社长、部长的会单独聊一次。</p>
-      <div class="field">
+      <div class="field plain">
         <div class="flabel"><span>第一志愿</span><span class="req">必填</span></div>
         <div id="posList"></div>
       </div>
@@ -181,7 +213,7 @@ select{width:100%;font:inherit;font-size:15.5px;padding:12px 36px 12px 12px;bord
     <div class="card">
       <h2>手上有什么设备</h2>
       <p class="sub">选你实际能用的，多选。没有设备就选「暂时没有」，不影响报名。</p>
-      <div class="field">
+      <div class="field plain">
         <div class="flabel"><span>设备类型</span><span class="req">必填</span></div>
         <div id="typeList" class="two"></div>
       </div>
@@ -215,7 +247,7 @@ select{width:100%;font:inherit;font-size:15.5px;padding:12px 36px 12px 12px;bord
     <div class="card">
       <h2>拍过什么</h2>
       <p class="sub">不用谦虚也不用吹，写实一点，面试好聊。</p>
-      <div class="field">
+      <div class="field plain">
         <div class="flabel"><span>摄影经验</span><span class="req">必填</span></div>
         <div id="expList"></div>
       </div>
@@ -234,15 +266,15 @@ select{width:100%;font:inherit;font-size:15.5px;padding:12px 36px 12px 12px;bord
     <div class="card">
       <h2>时间安排</h2>
       <p class="sub">社团活动一般在下午课后和周末，先看看自己排不排得开。</p>
-      <div class="field">
+      <div class="field plain">
         <div class="flabel"><span>每周能投入的时间</span><span class="req">必填</span></div>
         <div id="hoursList"></div>
       </div>
-      <div class="field">
+      <div class="field plain">
         <div class="flabel"><span>周末外拍</span><span class="req">必填</span></div>
         <div id="weekendList"></div>
       </div>
-      <div class="field">
+      <div class="field plain">
         <div class="flabel"><span>能来面试的时段</span><span class="tag">可多选</span></div>
         <div id="slotList" class="two"></div>
       </div>
@@ -355,7 +387,13 @@ select{width:100%;font:inherit;font-size:15.5px;padding:12px 36px 12px 12px;bord
       l.className = 'opt';
       var i = document.createElement('input');
       i.type = 'radio'; i.name = 'r_' + key; i.value = v; i.checked = S[key] === v;
-      i.onchange = function () { S[key] = v; save(); };
+      l.setAttribute('data-on', i.checked ? '1' : '0');
+      i.onchange = function () {
+        S[key] = v; save();
+        var all = el.querySelectorAll('.opt');
+        for (var k = 0; k < all.length; k++) all[k].setAttribute('data-on', '0');
+        l.setAttribute('data-on', '1');
+      };
       var s = document.createElement('span'); s.textContent = v;
       l.appendChild(i); l.appendChild(s); el.appendChild(l);
     });
@@ -367,6 +405,7 @@ select{width:100%;font:inherit;font-size:15.5px;padding:12px 36px 12px 12px;bord
       l.className = 'opt';
       var i = document.createElement('input');
       i.type = 'checkbox'; i.value = v; i.checked = S[key].indexOf(v) >= 0;
+      l.setAttribute('data-on', i.checked ? '1' : '0');
       i.onchange = function () {
         var a = S[key].slice();
         if (i.checked) {
