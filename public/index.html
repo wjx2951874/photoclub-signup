@@ -216,29 +216,34 @@ section[data-page]{animation:in .2s ease}
   <section data-page="3" hidden>
     <div class="card">
       <div class="q">
-        <div class="ql"><span>联系方式</span><em>必填</em></div>
-        <div class="inp">
-          <label>手机号或 QQ</label>
-          <input type="tel" id="f-contact" maxlength="24" placeholder="面试通知发这个号">
-        </div>
-      </div>
-      <div class="hint" id="h4"></div>
-    </div>
-
-    <div class="card">
-      <div class="q">
         <div class="ql"><span>个人简历</span><em>必填</em></div>
         <p class="qh">写自己的优势，为什么想报这个岗位。字数不限，写三四句就行。</p>
         <textarea id="f-why" maxlength="600" placeholder="比如：会用手机拍人像，剪过班级视频，想学航拍……"></textarea>
         <div class="hint" id="h6"></div>
       </div>
+    </div>
+
+    <div class="card">
       <div class="q">
-        <label class="check">
-          <input type="checkbox" id="f-noviolation">
-          <span>本人无违纪记录，愿意踏实参加活动，所填信息真实</span>
-        </label>
+        <div class="ql"><span>报名条件</span><em>逐条打勾</em></div>
+        <p class="qh">三条都看完再勾，缺一条报不上。</p>
+        <label class="check"><input type="checkbox" id="f-c1"><span>品学兼优，在校期间没有任何违纪记录</span></label>
+        <label class="check"><input type="checkbox" id="f-c2"><span>维护社团，能团结协作、吃苦耐劳</span></label>
+        <label class="check"><input type="checkbox" id="f-c3"><span>热爱祖国，拥护中国共产党的领导，政治立场坚定</span></label>
+        <div class="hint" id="h5"></div>
       </div>
-      <div class="hint" id="h5"></div>
+    </div>
+
+    <div class="card">
+      <div class="q">
+        <div class="ql"><span>联系方式</span><em>必填</em></div>
+        <p class="qh">手机号、QQ、微信号，留一个能联系上的就行。</p>
+        <div class="inp">
+          <label>手机号 / QQ / 微信号</label>
+          <input type="text" id="f-contact" maxlength="24" placeholder="填一个常用的">
+        </div>
+        <div class="hint" id="h4"></div>
+      </div>
     </div>
   </section>
 
@@ -302,7 +307,7 @@ section[data-page]{animation:in .2s ease}
     haveDev: '', types: [], devices: [], gear: [],
     experience: '', skill: [],
     hours: '', weekend: '', slot: [], contact: '',
-    noViolation: false, why: ''
+    c1: false, c2: false, c3: false, why: ''
   };
   var photoData = '';
 
@@ -572,10 +577,10 @@ section[data-page]{animation:in .2s ease}
       hint('h2', ''); return Promise.resolve(true);
     }
     if (step === 3) {
-      if (!S.contact) { hint('h4', '留个联系方式，面试要用'); return Promise.resolve(false); }
       if (!String(S.why || '').trim()) { hint('h6', '简历这栏写两句，别空着'); return Promise.resolve(false); }
       if (String(S.why).replace(/\s/g, '').length < 10) { hint('h6', '再多写几句，太短了看不出你的情况'); return Promise.resolve(false); }
-      if (!S.noViolation) { hint('h5', '最后那个勾要打上'); return Promise.resolve(false); }
+      if (!S.c1 || !S.c2 || !S.c3) { hint('h5', '上面三条都要打勾'); return Promise.resolve(false); }
+      if (!S.contact) { hint('h4', '留个联系方式，面试要用'); return Promise.resolve(false); }
       hint('h4', ''); hint('h5', ''); hint('h6', ''); return Promise.resolve(true);
     }
     return Promise.resolve(true);
@@ -594,7 +599,7 @@ section[data-page]{animation:in .2s ease}
         models: S.devices.map(function (d) { return d.model; }),
         gear: S.gear,
         hours: S.hours, weekend: S.weekend, slot: S.slot,
-        contact: S.contact, noViolation: S.noViolation, why: S.why
+        contact: S.contact, noViolation: !!(S.c1 && S.c2 && S.c3), why: S.why
       }
     }).then(function (r) {
       btn.disabled = false; btn.textContent = '提交报名';
@@ -664,9 +669,12 @@ section[data-page]{animation:in .2s ease}
     wy.value = S.why || '';
     wy.oninput = function () { S.why = this.value; hint('h6', ''); save(); };
 
-    var nv = document.getElementById('f-noviolation');
-    nv.checked = !!S.noViolation;
-    nv.onchange = function () { S.noViolation = this.checked; save(); };
+    ['c1', 'c2', 'c3'].forEach(function (k) {
+      var el = document.getElementById('f-' + k);
+      if (!el) return;
+      el.checked = !!S[k];
+      el.onchange = function () { S[k] = this.checked; hint('h5', ''); save(); };
+    });
 
     document.getElementById('brandSel').onchange = drawModels;
     document.getElementById('modelSearch').oninput = drawModels;
