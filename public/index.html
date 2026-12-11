@@ -128,7 +128,7 @@ section[data-page]{animation:in .2s ease}
         <div class="ql"><span>你的姓名和班级</span></div>
         <div class="inp">
           <label>姓名</label>
-          <input type="text" id="f-name" maxlength="12" placeholder="写你的名字">
+          <input type="text" id="f-name" maxlength="12" placeholder="写你的名字，只填中文">
         </div>
         <div class="inp">
           <label>班级</label>
@@ -515,6 +515,9 @@ section[data-page]{animation:in .2s ease}
     var picked = document.querySelector('#clsPick .chip[data-on="1"]');
     var num = picked ? picked.dataset.num : document.getElementById('f-cls').value.replace(/\D/g, '');
     if (!name) { hint('h0', '写一下姓名'); return Promise.resolve(false); }
+    if (!/^[\u4e00-\u9fa5·]{2,10}$/.test(name)) {
+      hint('h0', '姓名只填中文字，至少 2 个字'); return Promise.resolve(false);
+    }
     if (!num) { hint('h0', '班级填数字，比如 12'); return Promise.resolve(false); }
     if (+num < 1 || +num > 40 || String(+num) !== String(num)) {
       hint('h0', '班级只填数字，1 到 40 之间'); return Promise.resolve(false);
@@ -630,7 +633,9 @@ section[data-page]{animation:in .2s ease}
     var nm = document.getElementById('f-name');
     nm.value = S.name || '';
     nm.oninput = function () {
-      S.name = this.value.trim(); S.verified = false; S.notInList = false;
+      var v = this.value.replace(/[^\u4e00-\u9fa5·]/g, '').slice(0, 10);
+      if (v !== this.value) this.value = v;
+      S.name = v; S.verified = false; S.notInList = false;
       document.getElementById('clsPick').className = 'notice';
       save();
     };
