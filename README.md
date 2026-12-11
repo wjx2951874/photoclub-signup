@@ -82,6 +82,35 @@ sudo bash deploy.sh
 
 有了域名以后，学生扫二维码打开就是 `https://xxx.com`，比 `http://IP:3000` 体面得多。
 
+## 挂在子路径下（例如 school.handemu.com/photoclub/）
+
+页面里所有接口都用相对路径，所以挂在任意前缀下都能跑。用 Caddy 的话追加一个站点即可：
+
+```caddy
+school.handemu.com {
+    encode zstd gzip
+    redir /photoclub /photoclub/ 301
+    redir / /photoclub/ 302
+
+    handle_path /photoclub/* {
+        reverse_proxy 172.19.0.1:3000   # 容器内访问宿主机，换成你自己的网桥网关
+    }
+}
+```
+
+`handle_path` 会把 `/photoclub` 前缀剥掉再转给 Node，所以后端完全不用知道自己被挂在子目录下。
+
+**一个很容易踩的坑**：如果 Caddyfile 是以 `:ro` 方式单文件挂载进容器的，宿主机上用「替换文件」的方式编辑（`mv`、编辑器另存、某些 vim 配置）会产生新的 inode，而容器仍然绑定在旧文件上——表现就是**改完了不生效，`caddy reload` 还提示 config is unchanged**。
+
+判断方法：对比两边 inode
+
+```bash
+stat -c %i /path/Caddyfile
+docker exec 容器名 stat -c %i /etc/caddy/Caddyfile
+```
+
+不一致就说明容器读的不是你改的那份。解决办法是 `docker restart 容器名` 让挂载重新解析（会有几秒中断），或者改成挂载整个目录而不是单个文件。
+
 ## 后台怎么用
 
 打开 `/admin`，输 `config.json` 里的 `adminPassword`。
