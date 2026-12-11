@@ -51,6 +51,7 @@ input::placeholder,textarea::placeholder{color:#b7b7bf}
 .chip[data-on="1"]{background:var(--bluebg);border-color:var(--blue);color:#1d4ed8;font-weight:600}
 .chip:active{transform:scale(.97)}
 
+.hint.note{color:#8b8b93}
 .hint{font-size:13px;color:var(--red);margin:8px 2px 0;min-height:0}
 .hint:empty{display:none}
 .hint.ok{color:#12a150}
@@ -116,8 +117,8 @@ section[data-page]{animation:in .2s ease}
   </div>
 
   <div class="steps">
-    <b></b><b></b><b></b><b></b>
-    <span class="snum" id="pnum">1 / 4</span>
+    <b></b><b></b><b></b><b></b><b></b>
+    <span class="snum" id="pnum">1 / 5</span>
   </div>
 
   <div id="resumeBar" class="resume" style="display:none"></div>
@@ -151,12 +152,11 @@ section[data-page]{animation:in .2s ease}
     </div>
   </section>
 
-  <!-- 2 想报什么 -->
+  <!-- 2 志愿 -->
   <section data-page="1" hidden>
     <div class="card">
       <div class="q">
         <div class="ql"><span>第一志愿</span><em>必填</em></div>
-        
         <div class="chips" id="posList"></div>
       </div>
       <div class="q">
@@ -165,28 +165,43 @@ section[data-page]{animation:in .2s ease}
       </div>
       <div class="hint" id="h1"></div>
     </div>
-
-    <div class="card">
-      <div class="q">
-        <div class="ql"><span>摄影经验</span><em>必填</em></div>
-        <div class="chips" id="expList"></div>
-      </div>
-      <div class="q">
-        <div class="ql"><span>后期能力</span><em style="color:#a6a6ae">可多选</em></div>
-        <div class="chips" id="skillList"></div>
-      </div>
-      <div class="hint" id="h3"></div>
-    </div>
   </section>
 
-  <!-- 3 设备 -->
+  <!-- 3 经验 -->
   <section data-page="2" hidden>
     <div class="card">
       <div class="q">
-        <div class="ql"><span>自有设备</span><em>必填</em></div>
-        <p class="qh">有什么就选什么，没有就选「暂无」。</p>
-        <div class="chips" id="typeList"></div>
+        <div class="ql"><span>拍过照吗</span><em>必填</em></div>
+        <p class="qh">按自己的情况选，没拍过也能报。</p>
+        <div class="chips" id="expList"></div>
+        <div class="hint" id="h3"></div>
+      </div>
+    </div>
+
+    <div class="card" id="skillBox">
+      <div class="q">
+        <div class="ql"><span>会用哪个修图软件</span><em style="color:#a6a6ae">可多选</em></div>
+        <p class="qh">不会就选最后一个，进来慢慢学。</p>
+        <div class="chips" id="skillList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 设备 -->
+  <section data-page="3" hidden>
+    <div class="card">
+      <div class="q">
+        <div class="ql"><span>自己有拍摄设备吗</span><em>必填</em></div>
+        <p class="qh">手机也算。没有就选没有，不影响报名。</p>
+        <div class="chips" id="haveList"></div>
         <div class="hint" id="h2"></div>
+      </div>
+    </div>
+
+    <div class="card" id="typeBox">
+      <div class="q">
+        <div class="ql"><span>设备类型</span><em style="color:#a6a6ae">可多选</em></div>
+        <div class="chips" id="typeList"></div>
       </div>
     </div>
 
@@ -206,7 +221,7 @@ section[data-page]{animation:in .2s ease}
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="gearBox">
       <div class="q">
         <div class="ql"><span>其他器材</span><em style="color:#a6a6ae">可多选</em></div>
         <p class="qh">镜头、三脚架、补光灯这些，有就选。</p>
@@ -215,8 +230,8 @@ section[data-page]{animation:in .2s ease}
     </div>
   </section>
 
-  <!-- 4 时间与提交 -->
-  <section data-page="3" hidden>
+  <!-- 5 联系方式 -->
+  <section data-page="4" hidden>
     <div class="card">
       <div class="q">
         <div class="ql"><span>联系方式</span><em>必填</em></div>
@@ -253,7 +268,7 @@ section[data-page]{animation:in .2s ease}
   </section>
 
   <!-- 完成 -->
-  <section data-page="4" hidden>
+  <section data-page="5" hidden>
     <div class="card finish">
       <div class="ic">✓</div>
       <h2>提交成功</h2>
@@ -276,7 +291,7 @@ section[data-page]{animation:in .2s ease}
 (function () {
   var KEY = 'photoclub-draft-v3';
   var MAXKB = 800;
-  var TOTAL = 4;
+  var TOTAL = 5;
 
   function api(p, body) {
     return fetch(p, body ? {
@@ -286,7 +301,8 @@ section[data-page]{animation:in .2s ease}
 
   var POSITIONS = ['社长', '副社长', '摄影部部长', '策划部部长', '普通成员'];
   var TYPES = ['微单', '单反', '卡片机', '运动相机', '无人机', '摄像机', '胶片机', '拍立得',
-    '手机', '稳定器', '其他', '暂无'];
+    '手机', '稳定器', '其他'];
+  var HAVE = ['有', '没有'];
   var GEAR = ['套机镜头', '定焦镜头', '长焦 / 望远镜头', '广角镜头', '三脚架', '闪光灯', '补光灯',
     '麦克风', 'ND 滤镜', '电脑（能修图）'];
   var EXP = ['没拍过，纯新手', '手机随手拍过', '自己摸索过', '跟社团 / 课程学过', '接过活 / 拍过活动'];
@@ -300,7 +316,7 @@ section[data-page]{animation:in .2s ease}
     step: 0, verified: false, notInList: false,
     name: '', clsInput: '', cls: '', clsMatch: null, dup: false,
     position: '', position2: '',
-    types: [], devices: [], gear: [],
+    haveDev: '', types: [], devices: [], gear: [],
     experience: '', skill: [],
     hours: '', weekend: '', slot: [], contact: '',
     noViolation: false, why: ''
@@ -313,6 +329,7 @@ section[data-page]{animation:in .2s ease}
       var raw = localStorage.getItem(KEY); if (!raw) return false;
       var c = JSON.parse(raw);
       for (var k in c) if (k in S) S[k] = c[k];
+      if (S.types.indexOf('暂无') >= 0) { S.types = S.types.filter(function (x) { return x !== '暂无'; }); }
       return !!S.verified;
     } catch (e) { return false; }
   }
@@ -351,6 +368,28 @@ section[data-page]{animation:in .2s ease}
     return POSITIONS.filter(function (v) { return v !== S.position; });
   }
 
+  var NEWBIE = '没拍过，纯新手';
+  function applyCond() {
+    var noExp = S.experience === NEWBIE;
+    var box = document.getElementById('skillBox');
+    if (box) box.style.display = noExp ? 'none' : '';
+    if (noExp && (S.skill || []).length) { S.skill = []; chipList(document.getElementById('skillList'), SKILL, 'skill', true); save(); }
+    hint('h3', noExp ? '没拍过也不要紧，进来从零教，这页点到下一步就行' : '', noExp ? 'note' : '');
+
+    var noDev = S.haveDev === '没有';
+    ['typeBox', 'devArea', 'gearBox'].forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.style.display = noDev ? 'none' : '';
+    });
+    if (noDev) {
+      if ((S.types || []).length || (S.devices || []).length || (S.gear || []).length) {
+        S.types = []; S.devices = []; S.gear = []; drawPicked(); save();
+      }
+      hint('h2', '没关系，社团有器材可以借，这页不用填了', 'note');
+    } else {
+      hint('h2', '');
+    }
+  }
+
   function refresh(key) {
     if (key === 'position') {
       if (S.position2 === S.position) { S.position2 = ''; }
@@ -358,14 +397,14 @@ section[data-page]{animation:in .2s ease}
       chipList(document.getElementById('pos2List'), pos2Pool(), 'position2');
     }
     if (key === 'position2') chipList(document.getElementById('pos2List'), pos2Pool(), 'position2');
+    if (key === 'haveDev') { chipList(document.getElementById('haveList'), HAVE, 'haveDev'); applyCond(); }
     if (key === 'types') {
-      chipList(document.getElementById('typeList'), TYPES, 'types', true, '暂无');
-      document.getElementById('devArea').style.display = S.types.indexOf('暂无') >= 0 ? 'none' : '';
+      chipList(document.getElementById('typeList'), TYPES, 'types', true);
       buildBrands();
     }
     if (key === 'gear') chipList(document.getElementById('gearList'), GEAR, 'gear', true);
     if (key === 'skill') chipList(document.getElementById('skillList'), SKILL, 'skill', true);
-    if (key === 'experience') chipList(document.getElementById('expList'), EXP, 'experience');
+    if (key === 'experience') { chipList(document.getElementById('expList'), EXP, 'experience'); applyCond(); }
     if (key === 'hours') chipList(document.getElementById('hoursList'), HOURS, 'hours');
     if (key === 'weekend') chipList(document.getElementById('weekendList'), WEEKEND, 'weekend');
     if (key === 'slot') chipList(document.getElementById('slotList'), SLOT, 'slot', true);
@@ -434,9 +473,8 @@ section[data-page]{animation:in .2s ease}
     box.innerHTML = '';
     if (!S.devices.length) {
       var e = document.createElement('span');
-      e.className = 'chip';
-      e.style.color = '#a6a6ae';
-      e.textContent = '暂未添加';
+      e.style.cssText = 'font-size:13px;color:#a6a6ae;padding:2px 0';
+      e.textContent = '还没添加设备';
       box.appendChild(e); return;
     }
     S.devices.forEach(function (d, i) {
@@ -468,7 +506,7 @@ section[data-page]{animation:in .2s ease}
   function hint(id, msg, good) {
     var el = document.getElementById(id); if (!el) return;
     el.textContent = msg || '';
-    el.className = 'hint' + (good ? ' ok' : '');
+    el.className = 'hint' + (good === 'note' ? ' note' : (good ? ' ok' : ''));
   }
 
   /* ----- 身份核验 ----- */
@@ -553,14 +591,18 @@ section[data-page]{animation:in .2s ease}
     }
     if (step === 1) {
       if (!S.position) { hint('h1', '选一个想报的岗位'); return Promise.resolve(false); }
-      if (!S.experience) { hint('h3', '经验选一下，纯新手也行'); return Promise.resolve(false); }
-      hint('h1', ''); hint('h3', ''); return Promise.resolve(true);
+      hint('h1', ''); return Promise.resolve(true);
     }
     if (step === 2) {
-      if (!S.types.length) { hint('h2', '至少选一项，没有设备就选「暂无」'); return Promise.resolve(false); }
-      hint('h2', ''); return Promise.resolve(true);
+      if (!S.experience) { hint('h3', '选一下自己属于哪种，纯新手也行'); return Promise.resolve(false); }
+      hint('h3', ''); return Promise.resolve(true);
     }
     if (step === 3) {
+      if (!S.haveDev) { hint('h2', '有就选有，没有就选没有'); return Promise.resolve(false); }
+      if (S.haveDev === '有' && !S.types.length) { hint('h2', '设备类型选一下，或者上面改成「没有」'); return Promise.resolve(false); }
+      hint('h2', ''); return Promise.resolve(true);
+    }
+    if (step === 4) {
       if (!S.contact) { hint('h4', '留个联系方式，面试要用'); return Promise.resolve(false); }
       if (!S.noViolation) { hint('h5', '最后那个勾要打上'); return Promise.resolve(false); }
       hint('h4', ''); hint('h5', ''); return Promise.resolve(true);
@@ -576,7 +618,7 @@ section[data-page]{animation:in .2s ease}
       name: S.name, cls: S.cls || (S.clsInput ? S.clsInput + '班' : ''), photo: photoData || '',
       fields: {
         position: S.position, position2: S.position2,
-        deviceTypes: S.types,
+        deviceTypes: S.haveDev === '没有' ? ['没有设备'] : S.types,
         brands: S.devices.map(function (d) { return d.brand; }),
         models: S.devices.map(function (d) { return d.model; }),
         gear: S.gear,
@@ -587,9 +629,8 @@ section[data-page]{animation:in .2s ease}
     }).then(function (r) {
       btn.disabled = false; btn.textContent = '提交报名';
       if (!r.ok) { hint('h5', r.msg || '提交失败，请重试'); return; }
-      clearDraft();
       document.getElementById('doneWho').textContent = r.name + '　' + r.cls;
-      show(4);
+      show(5); clearDraft();
     }).catch(function () {
       btn.disabled = false; btn.textContent = '提交报名';
       hint('h5', '网络异常，请重试');
@@ -641,7 +682,8 @@ section[data-page]{animation:in .2s ease}
     chipList(document.getElementById('pos2List'), pos2Pool(), 'position2');
     chipList(document.getElementById('expList'), EXP, 'experience');
     chipList(document.getElementById('skillList'), SKILL, 'skill', true);
-    chipList(document.getElementById('typeList'), TYPES, 'types', true, '暂无');
+    chipList(document.getElementById('haveList'), HAVE, 'haveDev');
+    chipList(document.getElementById('typeList'), TYPES, 'types', true);
     chipList(document.getElementById('gearList'), GEAR, 'gear', true);
     chipList(document.getElementById('hoursList'), HOURS, 'hours');
     chipList(document.getElementById('weekendList'), WEEKEND, 'weekend');
@@ -704,6 +746,7 @@ section[data-page]{animation:in .2s ease}
     bind();
     drawPicked();
     buildBrands();
+    applyCond();
 
     api('api/devices').then(function (d) {
       if (d && d.ok) { DEV.brands = d.brands || []; DEV.models = d.models || []; buildBrands(); }
