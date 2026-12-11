@@ -227,15 +227,6 @@ section[data-page]{animation:in .2s ease}
 
     <div class="card">
       <div class="q">
-        <div class="ql"><span>作品</span><em style="color:#a6a6ae">选填</em></div>
-        <p class="qh">自己拍的就行，手机拍的也算，可以不传。</p>
-        <label class="upload" id="uploadBox">
-          <span id="uploadText">选择文件</span>
-          <input type="file" accept="image/*" id="f-photo" hidden>
-        </label>
-        <img id="photoPrev" class="preview" hidden alt="作品预览">
-      </div>
-      <div class="q">
         <div class="ql"><span>个人简历</span><em>必填</em></div>
         <p class="qh">写自己的优势，为什么想报这个岗位。字数不限，写三四句就行。</p>
         <textarea id="f-why" maxlength="600" placeholder="比如：会用手机拍人像，剪过班级视频，想学航拍……"></textarea>
@@ -595,7 +586,7 @@ section[data-page]{animation:in .2s ease}
     var btn = document.getElementById('btnNext');
     btn.disabled = true; btn.textContent = '提交中…';
     api('api/submit', {
-      name: S.name, cls: S.cls || (S.clsInput ? S.clsInput + '班' : ''), photo: photoData || '',
+      name: S.name, cls: S.cls || (S.clsInput ? S.clsInput + '班' : ''), photo: '',
       fields: {
         position: S.position, position2: '',
         deviceTypes: S.haveDev === '没有' ? ['没有设备'] : S.types,
@@ -684,16 +675,6 @@ section[data-page]{animation:in .2s ease}
       addDevice('其他', v); this.value = '';
     };
 
-    document.getElementById('f-photo').onchange = function () {
-      var f = this.files && this.files[0]; if (!f) return;
-      document.getElementById('uploadText').textContent = '处理中…';
-      compress(f, function (d) {
-        photoData = d;
-        var p = document.getElementById('photoPrev');
-        p.src = d; p.hidden = false;
-        document.getElementById('uploadText').textContent = '换一张';
-      });
-    };
   }
 
   document.addEventListener('keydown', function (e) {
