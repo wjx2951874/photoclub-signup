@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d">
-<title>摄影社 2026 招新</title>
+<title>莒县一中先锋摄影社 2026 招新</title>
 <style>
   :root{
     --bg:#0b0b0d; --card:#141417; --card2:#1a1a1e;
@@ -144,7 +144,7 @@
 <div class="wrap">
 
   <header>
-    <div class="eyebrow" id="clubName">摄影社</div>
+    <div class="eyebrow" id="clubName">莒县一中 · 先锋摄影社</div>
     <h1>把光<br>留<em>下来</em></h1>
     <p class="sub">2026 级招新。不看你会不会拍，只看你有没有想拍的东西。填完约 2 分钟。</p>
   </header>
@@ -313,7 +313,12 @@
   /* ---------- 初始化 ---------- */
   fetch('api/config').then(function(r){ return r.json(); }).then(function(c){
     cfg = c;
-    if (c.clubName) $('clubName').textContent = c.clubName;
+    var school = (c.schoolName || '').trim();
+    var club   = (c.clubName || '').trim();
+    if (school || club) {
+      $('clubName').textContent = [school, club].filter(Boolean).join(' · ');
+      document.title = (school + club) + ' 2026 招新';
+    }
     if (c.deadlineText) $('foot').textContent = '2026 招新 · ' + c.deadlineText;
     if (c.closed) {
       $('verifyBox').innerHTML = '<button class="btn" disabled>报名已截止</button>';
