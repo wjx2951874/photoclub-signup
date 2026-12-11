@@ -307,7 +307,7 @@ const server = http.createServer(async (req, res) => {
         if (!people || !people.length) {
           return send(res, 200, {
             ok: false, code: 'NOT_FOUND', canContinue: true,
-            msg: '名单里没有这个名字，可以继续填写，报名会单独交给社长核对',
+            msg: '本次报名只针对东校区，其他校区的同学请不要填写',
           });
         }
 

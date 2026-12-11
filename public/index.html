@@ -122,7 +122,7 @@ select{width:100%;font:inherit;font-size:15.5px;padding:12px 36px 12px 12px;bord
   <section data-page="0">
     <div class="card">
       <h2>先确认身份</h2>
-      <p class="sub">本次招新只面向东校区 2026 级。填姓名和班级，重名的会再问一次班级。</p>
+      <p class="sub">本次报名只针对东校区，其他校区的同学请不要填写。</p>
       <div class="two">
         <div class="field">
           <div class="flabel"><span>姓名</span><span class="req">必填</span></div>
@@ -135,9 +135,9 @@ select{width:100%;font:inherit;font-size:15.5px;padding:12px 36px 12px 12px;bord
       </div>
       <div id="clsPick" class="notice"></div>
       <div id="noticeOut" class="notice">
-        <p><b>这份名单里没有找到你的名字。</b><br>
-          没关系，同样可以报名，只是会单独交给社长核对一下。</p>
-        <button type="button" id="btnContinue">继续填写</button>
+        <p><b>提醒一下：本次报名只针对东校区。</b><br>
+          如果你不是东校区的同学，请不要继续填写。</p>
+        <button type="button" id="btnContinue">我是东校区的，继续填写</button>
       </div>
       <div class="hint" id="h0"></div>
     </div>
@@ -487,7 +487,7 @@ select{width:100%;font:inherit;font-size:15.5px;padding:12px 36px 12px 12px;bord
   function drawClsPick(options) {
     var box = document.getElementById('clsPick');
     box.className = 'notice on';
-    box.innerHTML = '<p>名单上有 ' + options.length + ' 个同名同学，选一下你的班级：</p>';
+    box.innerHTML = '<p>有 ' + options.length + ' 个同名的同学，选一下你的班级：</p>';
     var wrap = document.createElement('div');
     wrap.style.marginTop = '6px';
     options.forEach(function (c) {
